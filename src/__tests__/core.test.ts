@@ -17,6 +17,9 @@ import { STORIES, storiesForValue } from '../modules/stories/storiesData';
 import { existsSync } from 'node:fs';
 import { chunksFor, planEvents, portionFor, sittings, suggestFor, type QuranPlan } from '../modules/islands/quranPlan';
 import { SURAH_VIDEOS, TOTAL_AYAHS } from '../modules/islands/quranData';
+import { INDEX, search, expandQuery } from '../modules/discover/contentIndex';
+import { rankActivities, type ActivityLog } from '../modules/discover/recommend';
+import { SYSTEM } from '../modules/assistant/ai';
 import { AREA_CENTERS, MOBILE_AREA, distanceTo, inPriceFilter, km } from '../modules/outings/nearby';
 import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 
@@ -146,6 +149,30 @@ describe('content', () => {
     const first = chunksFor(portion).slice(0, 5).map((c) => c.key);
     const again = planEvents(plan, 'يوسف', new Set(first), start).events.filter((e) => e.notes?.startsWith('chunk:'));
     expect(again).toHaveLength(mem.length - 5);
+  });
+  it('search: the mother\'s words reach the right content first', () => {
+    expect(INDEX().length).toBeGreaterThan(700);
+    expect(search('ابني مش بيشارك ألعابه')[0].id).toBe('sharing');
+    expect(search('مش راضي ينام')[0].id).toBe('bedtime');
+    expect(search('بيكذب')[0].id).toBe('lying');
+    expect(search('سورة الفيل')[0]).toMatchObject({ kind: 'surah', id: '105' });
+    expect(search('زهقان').slice(0, 3).every((x) => x.kind === 'activity')).toBe(true);
+    expect(expandQuery('ابني').length).toBe(0);
+    expect(search('')).toEqual([]);
+  });
+  it('suggestion: follows goals and time, avoids what was just done', () => {
+    const child = { id: 'k', updatedAt: '', name: 'يوسف', avatar: '👦', goals: ['thinking' as const], dailyMinutes: 15 };
+    const top = rankActivities(child, [], '2026-12-06').slice(0, 5);
+    expect(top.every((p) => p.reasons.includes('goal'))).toBe(true);
+    const first = top[0].activity.id;
+    const log: ActivityLog[] = [{ id: 'l', updatedAt: '', childId: 'k', activityId: first, date: '2026-12-05', enjoyed: 'yes' }];
+    expect(rankActivities(child, log, '2026-12-06')[0].activity.id).not.toBe(first);
+    expect(rankActivities(child, [], '2026-12-06')[0].activity.id).toBe(first); // stable for the day
+  });
+  it('assistant prompt keeps the safety rules', () => {
+    expect(SYSTEM).toMatch(/ما تشخّصيش/);
+    expect(SYSTEM).toMatch(/ما تكتبيش نص آيات/);
+    expect(SYSTEM).toMatch(/\[\[situation:tantrum\]\]/);
   });
   it('star track compresses', () => expect(pathLayout(60)).toEqual({ slots: 20, perSlot: 3 }));
 });

@@ -4,15 +4,19 @@ import { Screen, Sheet, toast } from '../../ui/kit';
 import { children, setActiveChild, useChildren, type Child } from '../../core/children/children';
 import { ageInYears, ageText } from '../../core/children/age';
 import { localDate, uid } from '../../core/ids';
+import { ChildSetup } from './ChildSetup';
 
 const AVATARS = ['👦', '👧', '🧒', '👶', '🦁', '🐰', '🦋', '🌟', '🐻', '🌸'];
 export function ChildrenPage() {
   const list = useChildren();
   const [edit, setEdit] = useState<Partial<Child> | null>(null);
+  const [setupId, setSetupId] = useState<string | null>(null);
   const save = () => {
     if (!edit?.name?.trim()) return toast('اكتبي الاسم');
-    const c = children.upsert({ id: edit.id ?? uid('child'), name: edit.name.trim(), birthDate: edit.birthDate || undefined, avatar: edit.avatar ?? '🧒', gender: edit.gender });
+    const isNew = !edit.id;
+    const c = children.upsert({ ...edit, id: edit.id ?? uid('child'), name: edit.name.trim(), birthDate: edit.birthDate || undefined, avatar: edit.avatar ?? '🧒', gender: edit.gender } as Child);
     setActiveChild(c.id); setEdit(null);
+    if (isNew) setSetupId(c.id);
   };
   return (
     <Screen title="أطفالي" back>
@@ -36,6 +40,7 @@ export function ChildrenPage() {
           </div>
         )}
       </Sheet>
+      <ChildSetup child={list.find((c) => c.id === setupId)} open={!!setupId} onClose={() => setSetupId(null)} />
     </Screen>
   );
 }
