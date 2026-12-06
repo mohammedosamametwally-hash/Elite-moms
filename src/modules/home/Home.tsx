@@ -2,42 +2,35 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, LifeBuoy, Moon, Plus, Sun } from 'lucide-react';
 import { useMode } from '../../ui/theme';
 import { IMG } from '../../ui/assets';
-import { useCollection } from '../../core/storage/useCollection';
 import { setActiveChild, useChildren } from '../../core/children/children';
 import { formatArabicDate, localDate } from '../../core/ids';
-import { enrollment, weekNumberOn, weekProgress } from '../program/programStore';
-import { TOTAL_WEEKS, weekByN } from '../program/programData';
 import { useDay } from '../calendar/useDay';
 import { TaskGroups } from '../calendar/TaskGroups';
 import { SITUATIONS } from '../situations/situationsData';
 
-interface Feat { to: string; icon: string; title: string; sub: string; tone: string; wide?: boolean }
-const SECTIONS: { label: string; items: Feat[] }[] = [
-  { label: 'رحلتنا', items: [
-    { to: '/program', icon: '📖', title: 'سنة مع طفلي', sub: 'قيمة كل أسبوع', tone: 'green' },
-    { to: '/islands', icon: '🏝️', title: 'الجزر', sub: 'أخلاق • قرآن • أذكار', tone: 'blue' },
-  ] },
-  { label: 'وقتنا سوا', items: [
-    { to: '/stories', icon: '🌙', title: 'قصص قبل النوم', sub: 'كل حكاية قيمة', tone: 'plum' },
-    { to: '/activities', icon: '🎨', title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'pink' },
-    { to: '/outings', icon: '📍', title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'brown' },
-    { to: '/traditions', icon: '🏡', title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'rose' },
-  ] },
-  { label: 'أدواتي', items: [
-    { to: '/rewards', icon: '⭐', title: 'لوحة المكافآت', sub: 'اتفاق ونجوم', tone: 'white' },
-    { to: '/videos', icon: '🎬', title: 'الفيديوهات', sub: 'مختارة وبمؤقت', tone: 'white' },
-  ] },
+interface Feat { to: string; icon: string; title: string; sub: string; tone: string }
+/** Every section stands on its own — we decide later which ones to merge. */
+const SECTIONS: Feat[] = [
+  { to: '/stories', icon: '🌙', title: 'قصص قبل النوم', sub: 'كل حكاية قيمة', tone: 'plum' },
+  { to: '/activities', icon: '🎨', title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'pink' },
+  { to: '/outings', icon: '📍', title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'brown' },
+  { to: '/traditions', icon: '🏡', title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'rose' },
+  { to: '/faith', icon: '🕌', title: 'أعرف ربي وديني', sub: 'دروس مع دليل للأم', tone: 'green' },
+  { to: '/islands/akhlaq', icon: '🏝️', title: 'جزيرة الأخلاق', sub: 'مواقف وفيديوهات', tone: 'blue' },
+  { to: '/islands/quran', icon: '📗', title: 'جزيرة القرآن', sub: 'حفظ جزء عمّ', tone: 'green' },
+  { to: '/islands/adhkar', icon: '🤲', title: 'جزيرة الأذكار', sub: 'ذكر في كل لحظة', tone: 'plum' },
+  { to: '/rewards', icon: '⭐', title: 'لوحة المكافآت', sub: 'اتفاق ونجوم', tone: 'white' },
+  { to: '/videos', icon: '🎬', title: 'الفيديوهات', sub: 'مختارة وبمؤقت', tone: 'white' },
+  { to: '/child?tab=growth', icon: '📏', title: 'نمو طفلي', sub: 'وزن وطول ومراحل', tone: 'white' },
+  { to: '/child?tab=health', icon: '💉', title: 'التطعيمات', sub: 'بمواعيدها', tone: 'white' },
+  { to: '/child?tab=schedule', icon: '🗓️', title: 'جدول طفلي', sub: 'تمارين ودروس ومواعيد', tone: 'white' },
+  { to: '/child?tab=memories', icon: '📸', title: 'ذكرياتنا', sub: 'صور سنة ورا سنة', tone: 'white' },
 ];
 
 export function Home() {
   const [mode, toggle] = useMode();
   const kids = useChildren();
   const today = localDate();
-  const e = useCollection(enrollment).find((x) => x.id === 'program' && x.active);
-  const done = useCollection(weekProgress).filter((w) => w.done).length;
-  const raw = e ? weekNumberOn(e) : 0;
-  const n = e ? Math.max(1, raw) : 0;
-  const week = n ? weekByN(n) : undefined;
   const { groups, appts } = useDay(today);
   const open = groups.flatMap((g) => g.items).filter((i) => i.status === 'planned').length;
   return (
@@ -50,14 +43,6 @@ export function Home() {
           <button className="icon-btn" aria-label="الوضع الليلي" onClick={toggle}>{mode === 'dark' ? <Sun size={20} /> : <Moon size={20} />}</button>
         </header>
         <div className="home-hello"><div className="date">{formatArabicDate(today)}</div><h1>أنا وطفلي</h1><p>وقت أقل… أثر أكبر 🌸</p></div>
-
-        <Link to={week ? `/program/week/${n}` : '/program'} className="program-card">
-          <span className="bgicon" style={{ fontSize: 120 }} aria-hidden>📖</span>
-          <span className="small" style={{ opacity: .9 }}>{week ? (raw === 0 ? `بيبدأ ${formatArabicDate(e!.startDate)}` : `الأسبوع ${n} من ${TOTAL_WEEKS}`) : 'سنة مع طفلي'}</span>
-          <span className="big">{week ? `${week.icon} ${week.title}` : 'ابدئي رحلة السنة'}</span>
-          {e && <div className="progress"><i style={{ width: `${(done / TOTAL_WEEKS) * 100}%` }} /></div>}
-          <span className="small">{e ? 'افتحي الأسبوع' : '10 أسابيع نعرف ربنا… وبعدها قيمة كل أسبوع'} <ChevronLeft size={14} style={{ verticalAlign: 'middle' }} /></span>
-        </Link>
 
         <section>
           <div className="section-head"><h3>النهارده</h3><Link to="/calendar" className="link small">{open > 3 ? `كل المهام (${open})` : 'التقويم'}</Link></div>
@@ -76,20 +61,18 @@ export function Home() {
           </div>
         </section>
 
-        {SECTIONS.map((s) => (
-          <section key={s.label}>
-            <div className="group-label">{s.label}</div>
-            <div className="feat-grid">
-              {s.items.map((f) => (
-                <Link key={f.to} to={f.to} className={`feat ${f.tone}`}>
-                  <span className="fi" style={{ fontSize: 22 }}>{f.icon}</span>
-                  <span className="bgicon" style={{ fontSize: 90 }} aria-hidden>{f.icon}</span>
-                  <h3>{f.title}</h3><p>{f.sub}</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ))}
+        <section>
+          <div className="group-label">الأقسام</div>
+          <div className="feat-grid">
+            {SECTIONS.map((f) => (
+              <Link key={f.to} to={f.to} className={`feat ${f.tone}`}>
+                <span className="fi" style={{ fontSize: 22 }}>{f.icon}</span>
+                <span className="bgicon" style={{ fontSize: 90 }} aria-hidden>{f.icon}</span>
+                <h3>{f.title}</h3><p>{f.sub}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

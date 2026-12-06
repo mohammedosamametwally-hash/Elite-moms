@@ -55,7 +55,7 @@ export function QuranIsland() {
   };
 
   return (
-    <HeroScreen title="جزيرة القرآن" sub="جزء عمّ… ربع ساعة كل يوم مع ماما" image={IMG.islamic} back="/islands"
+    <HeroScreen title="جزيرة القرآن" sub="جزء عمّ… ربع ساعة كل يوم مع ماما" image={IMG.islamic} back="/"
       actions={<>{plan && <button className="glass-btn" aria-label="إعدادات الخطة" onClick={() => setSetup(true)}><Settings2 size={20} /></button>}<ChildSwitcher /></>}>
       {!child ? <Empty icon="👶" text="أضيفي طفلك الأول"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty> : (
         <>

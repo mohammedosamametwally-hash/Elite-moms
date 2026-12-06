@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, Trash2 } from 'lucide-react';
 import { Empty, Screen, Seg, Sheet, toast } from '../../ui/kit';
 import { ChildSwitcher } from '../../ui/ChildSwitcher';
@@ -12,7 +12,6 @@ import { schedules, KIND_META, type ScheduleKind } from '../../core/calendar/sch
 import { DAY_NAMES, formatArabicDate, localDate, uid } from '../../core/ids';
 import { lessonProgress } from '../islam/progress';
 import { surahProgress } from '../islands/quranData';
-import { weekProgress } from '../program/programStore';
 import { agreements } from '../rewards/rewardsData';
 import { bandFor, growth, MEMORY_MILESTONES, VACCINES, vaccineDate, vaccinesDone } from './childData';
 
@@ -20,7 +19,9 @@ type Tab = 'growth' | 'health' | 'schedule' | 'memories' | 'journey';
 
 export function ChildPage() {
   const { child, age } = useActiveChild();
-  const [tab, setTab] = useState<Tab>('growth');
+  const [params, setParams] = useSearchParams();
+  const tab = (['growth', 'health', 'schedule', 'memories', 'journey'].includes(params.get('tab') ?? '') ? params.get('tab') : 'growth') as Tab;
+  const setTab = (t: Tab) => setParams({ tab: t }, { replace: true });
   if (!child) return <Screen title="ملف طفلي" back="/"><Empty icon="👶" text="أضيفي طفلك الأول"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty></Screen>;
   return (
     <Screen title={child.name} sub={ageText(age)} back="/" actions={<ChildSwitcher />}>
@@ -169,7 +170,6 @@ function Memories({ child }: { child: Child }) {
 function Journey({ child }: { child: Child }) {
   const lessons = useCollection(lessonProgress).filter((l) => l.childId === child.id);
   const surahs = useCollection(surahProgress).filter((s) => s.childId === child.id && s.status === 'memorized');
-  const weeks = useCollection(weekProgress).filter((w) => w.done);
   const won = useCollection(agreements).filter((a) => a.childId === child.id && a.status !== 'active');
   const stars = lessons.reduce((n, l) => n + l.stars, 0);
   return (
@@ -178,10 +178,9 @@ function Journey({ child }: { child: Child }) {
         <div className="fact"><small>نجوم الدروس</small><b>⭐ {stars}</b></div>
         <div className="fact"><small>دروس خلّصها</small><b>{lessons.length}</b></div>
         <div className="fact"><small>سور حفظها</small><b>{surahs.length}</b></div>
-        <div className="fact"><small>أسابيع البرنامج</small><b>{weeks.length}</b></div>
         <div className="fact"><small>مكافآت كسبها</small><b>{won.length}</b></div>
       </div>
-      <div className="chips"><Link className="chip-btn" to="/program">البرنامج</Link><Link className="chip-btn" to="/islands">الجزر</Link><Link className="chip-btn" to="/rewards">المكافآت</Link></div>
+      <div className="chips"><Link className="chip-btn" to="/islands/akhlaq">جزيرة الأخلاق</Link><Link className="chip-btn" to="/islands/quran">جزيرة القرآن</Link><Link className="chip-btn" to="/rewards">المكافآت</Link></div>
     </>
   );
 }

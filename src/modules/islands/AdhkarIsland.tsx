@@ -13,7 +13,7 @@ function speak(t: string) {
 export function AdhkarIsland() {
   const times = [...new Set(ADHKAR.map((d) => d.time))];
   return (
-    <Screen bg={IMG.islamic} title="جزيرة الأذكار" sub="ذكر في كل لحظة من يومه" back="/islands">
+    <Screen bg={IMG.islamic} title="جزيرة الأذكار" sub="ذكر في كل لحظة من يومه" back="/">
       <section className="card tint small">ابدئي بذكر واحد في الأسبوع. قوليه أنتِ قدامه في نفس الموقف كل يوم لحد ما يقوله لوحده 🌸</section>
       {times.map((t) => (
         <section key={t} className="timeline">

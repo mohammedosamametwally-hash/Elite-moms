@@ -4,7 +4,7 @@ import { addDays, localDate, weekday } from '../core/ids';
 import { applyPlan, calendarEvents } from '../core/calendar/calendar';
 import { expandSchedules, type ScheduleItem } from '../core/calendar/schedules';
 import { buildIcs } from '../core/calendar/ics';
-import { WEEKS, TOTAL_WEEKS, FOUNDATIONS, VALUE_WEEKS } from '../modules/program/programData';
+import { FAITH_GROUPS } from '../modules/islam/faithData';
 import { AKHLAQ_LESSONS, ALL_LESSONS } from '../modules/islam/registry';
 import { SITUATIONS } from '../modules/situations/situationsData';
 import { occurrences, saveTradition } from '../modules/traditions/traditionsData';
@@ -23,15 +23,12 @@ import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
 beforeEach(() => setStorageBackend(mem()));
 
-describe('program', () => {
-  it('has 50 consecutive weeks: 10 foundations, feelings, 39 values', () => {
-    expect(TOTAL_WEEKS).toBe(50);
-    expect(FOUNDATIONS).toHaveLength(10);
-    expect(VALUE_WEEKS).toHaveLength(39);
-    expect(WEEKS.map((w) => w.n)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
-  });
-  it('every week points to an existing lesson', () => {
-    for (const w of WEEKS) expect(ALL_LESSONS.some((l) => l.id === w.lessonId), `week ${w.n}`).toBe(true);
+describe('faith section', () => {
+  it('every lesson in «أعرف ربي وديني» exists, none twice', () => {
+    const ids = FAITH_GROUPS.flatMap((g) => g.ids);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(ALL_LESSONS.some((l) => l.id === id), id).toBe(true);
+    expect(ids.length).toBe(27);
   });
 });
 

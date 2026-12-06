@@ -4,9 +4,7 @@ import { CalendarDays, Home as HomeIcon } from 'lucide-react';
 import { ToastHost } from './ui/kit';
 import { Home } from './modules/home/Home';
 import { CalendarPage } from './modules/calendar/CalendarPage';
-import { ProgramHome } from './modules/program/ProgramHome';
-import { WeekPage } from './modules/program/WeekPage';
-import { IslandsHome } from './modules/islands/IslandsHome';
+import { FaithPage } from './modules/islam/FaithPage';
 import { AkhlaqIsland } from './modules/islands/AkhlaqIsland';
 import { QuranIsland } from './modules/islands/QuranIsland';
 import { AdhkarIsland } from './modules/islands/AdhkarIsland';
@@ -54,9 +52,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendar" element={<CalendarPage />} />
-          <Route path="/program" element={<ProgramHome />} />
-          <Route path="/program/week/:n" element={<WeekPage />} />
-          <Route path="/islands" element={<IslandsHome />} />
+          <Route path="/faith" element={<FaithPage />} />
           <Route path="/islands/akhlaq" element={<AkhlaqIsland />} />
           <Route path="/islands/quran" element={<QuranIsland />} />
           <Route path="/islands/quran/:n" element={<SurahPage />} />
