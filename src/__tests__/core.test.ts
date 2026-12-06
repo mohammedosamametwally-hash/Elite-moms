@@ -13,6 +13,8 @@ import { SURAHS } from '../modules/islands/quranData';
 import { ACTIVITIES } from '../modules/activities/activitiesData';
 import { PLACES, PRICES, priceLabel } from '../modules/outings/outingsData';
 import { pathLayout } from '../ui/StarTrack';
+import { STORIES, storiesForValue } from '../modules/stories/storiesData';
+import { existsSync } from 'node:fs';
 import { AREA_CENTERS, MOBILE_AREA, distanceTo, inPriceFilter, km } from '../modules/outings/nearby';
 import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 
@@ -109,6 +111,12 @@ describe('content', () => {
     expect(distanceTo(AREA_CENTERS['الإسكندرية'], { ...p, area: MOBILE_AREA, governorate: 'القاهرة' }, [])).toBeGreaterThan(150);
     expect(distanceTo(maadi, { ...p, area: MOBILE_AREA, governorate: 'جميع المحافظات' }, [])).toBeUndefined();
     expect(distanceTo(maadi, { ...p, area: 'المعادي', governorate: 'القاهرة' }, [])).toBeLessThan(1);
+  });
+  it('picture stories: files exist, cover + pages, linked to program value', () => {
+    const real = STORIES.filter((s) => s.pictureOnly);
+    expect(real.map((s) => s.id)).toEqual(['story-istiaffaf', 'story-shukr-alnema']);
+    for (const s of real) for (const m of [s.cover, ...s.pages.map((p) => p.image)]) expect(existsSync(`public/${m.path!.slice(2)}`), m.path).toBe(true);
+    expect(storiesForValue('ترك الإسراف').map((s) => s.id)).toContain('story-shukr-alnema');
   });
   it('star track compresses', () => expect(pathLayout(60)).toEqual({ slots: 20, perSlot: 3 }));
 });

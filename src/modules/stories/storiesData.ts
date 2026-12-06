@@ -12,6 +12,8 @@ export interface Story {
   id: string; title: string; summary: string; valueKeys: string[]; ageMin?: number; ageMax?: number; minutes?: number;
   cover: Media; totalPages: number; pages: StoryPage[]; lesson?: string; evidence?: string;
   questions: { what?: string; feel?: string; you?: string }; motherLink?: string; audioPath?: string; origin: DataOrigin;
+  /** Pages are full pictures with the text inside them. */
+  pictureOnly?: boolean;
 }
 
 const g = (a: string, b: string) => `linear-gradient(135deg, ${a}, ${b})`;
@@ -19,15 +21,29 @@ function mock(id: string, title: string, valueKeys: string[], emoji: string, bg:
   return { id, title, valueKeys, ageMin, ageMax, minutes, lesson, questions: q, summary: texts[0], cover: { art: { emoji, bg } }, totalPages: texts.length, pages: texts.map((text, i) => ({ pageNumber: i + 1, text, image: { art: { emoji, bg } } })), origin: 'mock' };
 }
 
+/** A story whose cover and pages are images (text drawn inside), stored in public/stories/<folder>/cover.webp, 1.webp, 2.webp… */
+function pictureStory(id: string, title: string, valueKeys: string[], folder: string, pages: number, summary: string, lesson: string, questions: Story['questions'], evidence?: string): Story {
+  const art = { emoji: '📖', bg: g('#fde2ef', '#e3ecff') };
+  const img = (name: string, alt: string) => ({ path: `./stories/${folder}/${name}.webp`, art, alt });
+  return {
+    id, title, valueKeys, summary, lesson, questions, evidence, origin: 'production', pictureOnly: true,
+    cover: img('cover', title), totalPages: pages,
+    pages: Array.from({ length: pages }, (_, i) => ({ pageNumber: i + 1, image: img(String(i + 1), `${title} — صفحة ${i + 1}`) })),
+  };
+}
+
 const SEED: Story[] = [
-  {
-    id: 'story-hoor-joud', title: 'حور وجود والاستعفاف', valueKeys: ['الحياء'], origin: 'sample',
-    summary: 'حور وجود في الطريق إلى المدرسة، وكيف نختار ما يرضي الله ولا نطمع فيما عند الآخرين.',
-    cover: { art: { emoji: '👭', bg: g('#ffd6e8', '#e3d4ff') } }, totalPages: 10,
-    pages: Array.from({ length: 10 }, (_, i) => ({ pageNumber: i + 1, image: { art: { emoji: i === 2 ? '👗' : '🌸', bg: g('#fde2ef', '#efe5ff') } },
-      text: i === 2 ? 'في أحد الأيام، كانت حور وجود في طريقهما إلى المدرسة، فمَرّتا بجانب محلّ ملابس جميل. توقفت وجود بإعجاب وقالت: «ما أجملَ هذا الفستان! أريد فستانًا مثله».\n\nابتسمت حور وقالت: «إنه جميل فعلاً، لكن دعينا نفكّر: هل هو محتشم ومناسب لنا؟ فأنا أحب أن أختار ملابسي بما يرضي الله، ويجعلني مريحة وواثقة في نفسي».' : undefined })),
-    lesson: 'أختار ملابسي بما يرضي الله، وأحافظ على حيائي دائمًا.', questions: {},
-  },
+  /* Real stories: every page is a picture with the text inside it (the 60-story format). */
+  pictureStory('story-istiaffaf', 'الاستعفاف وعدم الطمع فيما عند الآخرين', ['القناعة'], 'istiaffaf', 3,
+    'حور شافت عروسة بنت خالتها جود وكان نفسها فيها… وتعلمت تفرح باللي عندها.',
+    'ما نمدّش عينينا للي عند غيرنا، ونفرح باللي ربنا رزقنا بيه.',
+    { what: 'حور كانت عايزة إيه؟ وعملت إيه لما جود خرجت من الأوضة؟', feel: 'حور حسّت بإيه وهي بتلعب مع جود بالعروسة؟', you: 'لو شفت صاحبك معاه حاجة جميلة جدًا ونفسك يكون عندك زيها، هتعمل إيه عشان تفرح باللي عندك وما تطمعش في حاجة غيرك؟' },
+    'طه: 131'),
+  pictureStory('story-shukr-alnema', 'شكر النعمة وعدم إهدارها', ['ترك الإسراف'], 'shukr-alnema', 3,
+    'آدم ساب مية في الكباية وبوّظ عربيته… وعرف إن شكر النعمة إننا نحافظ عليها.',
+    'شكر ربنا على نعمه بيكون كمان إننا نحافظ عليها وما نهدرهاش ولا نتلفها.',
+    { what: 'آدم عمل إيه في عربيته الصغيرة؟', feel: 'آدم حسّ بإيه لما العجلة وقعت؟', you: 'إيه نعمة عندك في البيت، زي المية أو الأكل أو الألعاب؟ وإزاي تقدر تحافظ عليها؟' },
+    'التكاثر: 8'),
   mock('mock-honesty', 'شجاعة الصدق', ['الصدق'], '🧒', g('#cfe8ff', '#fff1c9'), 4, 7, 6, ['كسر سامي كوب ماما المفضل وهو يلعب بالكرة داخل البيت.', 'خاف سامي كثيرًا، وفكّر أن يقول إن القطة هي التي كسرته.', 'لكنه ذهب إلى ماما وقال الحقيقة، فاحتضنته وقالت: «أنا فخورة بصدقك».'], 'الصدق يحتاج شجاعة، والناس يحبون الصادق ويثقون به.', { what: 'إيه اللي اتكسر؟', feel: 'سامي كان حاسس بإيه قبل ما يقول الحقيقة؟', you: 'لو كنت مكانه هتعمل إيه؟' }),
   mock('mock-trust', 'القطعة الضائعة', ['الأمانة'], '👛', g('#d8f3e6', '#fff0c2'), 3, 6, 5, ['وجدت ليلى محفظة صغيرة على مقعد الحديقة.', 'سألت ماما: «لمين دي؟» فدوّرا على صاحبها.', 'فرحت الجارة جدًا لما رجّعت لها ليلى محفظتها.'], 'نرجّع الحاجات لأصحابها لأنها أمانة.', { what: 'ليلى لقت إيه؟', feel: 'الجارة حسّت بإيه؟', you: 'لو لقيت حاجة مش بتاعتك هتعمل إيه؟' }),
   mock('mock-cat', 'القطة الجائعة', ['الرحمة بالحيوان'], '🐱', g('#ffe3d6', '#f1e4ff'), 3, 7, 5, ['سمع يوسف صوت مواء ضعيف قدام البيت.', 'كانت قطة صغيرة جعانة، فجاب لها مية وأكل مع بابا.', 'بقت القطة تستناه كل يوم وهي مبسوطة.'], 'الرحمة بالحيوان من الأخلاق الجميلة.', { what: 'يوسف ساعد القطة إزاي؟', feel: 'القطة كانت حاسة بإيه؟', you: 'إزاي نرحم الحيوانات حوالينا؟' }),
@@ -38,6 +54,6 @@ const SEED: Story[] = [
 ];
 
 const importedStories = (imported as unknown as { stories?: Story[] }).stories ?? [];
-export const STORIES: Story[] = importedStories.length ? [...importedStories, ...SEED.filter((s) => s.origin === 'sample' && !importedStories.some((i) => i.id === s.id))] : SEED;
+export const STORIES: Story[] = importedStories.length ? [...importedStories, ...SEED.filter((s) => s.origin !== 'mock' && !importedStories.some((i) => i.id === s.id))] : SEED;
 export const storyById = (id: string) => STORIES.find((s) => s.id === id);
-export const storiesForValue = (v: string) => STORIES.filter((s) => s.valueKeys.includes(v) && s.pages.some((p) => p.text));
+export const storiesForValue = (v: string) => STORIES.filter((s) => s.valueKeys.includes(v) && s.pages.some((p) => p.text || p.image.path));

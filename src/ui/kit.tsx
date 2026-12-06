@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Heart, Search as SearchIcon, X, Lightbulb, HelpCircle, FlaskConical } from 'lucide-react';
 import type { DataOrigin, Media } from '../content/types';
 import { toggleFavorite, useFavorites, type FavoriteKind } from '../core/favorites';
+import { asset } from './assets';
 
 /** Sub-page: glass top bar (back on the right) + optional blurred photo behind. */
 export function Screen(props: { title: string; sub?: string; back?: string | boolean; actions?: ReactNode; lead?: ReactNode; bg?: string; children: ReactNode }) {
@@ -50,7 +51,7 @@ export function Art({ media, className = 'cover', size = 52 }: { media: Media; c
   const [failed, setFailed] = useState(false);
   return (
     <div className={`art ${className}`} style={{ background: media.art.bg }}>
-      {media.path && !failed ? <img src={media.path} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : <span style={{ fontSize: size, lineHeight: 1 }} aria-hidden>{media.art.emoji}</span>}
+      {media.path && !failed ? <img src={asset(media.path)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : <span style={{ fontSize: size, lineHeight: 1 }} aria-hidden>{media.art.emoji}</span>}
     </div>
   );
 }

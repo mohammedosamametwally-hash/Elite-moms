@@ -1,5 +1,5 @@
 // Builds one self-contained HTML (JS, CSS and brand images inlined) from dist/.
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 const dist = 'dist';
 let html = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -15,7 +15,11 @@ html = html.replace(/<script type="module" crossorigin src="\.?\/?(assets\/[^"]+
   return `<script type="module">${js}</script>`;
 });
 html = html.replace(/<link rel="manifest"[^>]*>/, '');
+// Files referenced by runtime-built paths (stories) go into a lookup the app reads via asset().
+const runtime = existsSync(join(dist, 'stories')) ? walk(join(dist, 'stories')).map((f) => f.slice(dist.length + 1).replace(/\\/g, '/')) : [];
+const map = Object.fromEntries(runtime.map((p) => [`./${p}`, dataUri(p)]));
+html = html.replace('<head>', `<head><script>window.__EM_ASSETS__=${JSON.stringify(map)}</script>`);
 html = html.replace(/href="\.\/(icon-192\.png|apple-touch-icon\.png)"/g, (_, p) => `href="${dataUri(p)}"`);
 const out = 'elite-moms-ana-wa-tifli.html';
 writeFileSync(out, html);
-console.log(`${out}: ${(html.length / 1024 / 1024).toFixed(2)} MB, ${images.length} images inlined`);
+console.log(`${out}: ${(html.length / 1024 / 1024).toFixed(2)} MB, ${images.length} brand images + ${runtime.length} story images inlined`);

@@ -53,7 +53,7 @@ export function weekEvents(e: Enrollment, w: Week): Omit<CalendarEvent, 'id' | '
   const stories = w.valueKey ? storiesForValue(w.valueKey) : [];
   e.storyDays.forEach((d, i) => {
     const s = stories[i % Math.max(1, stories.length)];
-    out.push({ ...base, group: 'story', date: dayOf(d), time: e.storyTime, title: s ? `قصة قبل النوم: ${s.title}` : 'قصة قبل النوم من اختيارك', link: s ? `/stories/read/${s.id}` : '/stories' });
+    out.push({ ...base, group: 'story', date: dayOf(d), time: e.storyTime, title: s ? `قصة قبل النوم: ${s.title}` : 'قصة قبل النوم من اختيارك', link: s ? `/stories/${s.id}` : '/stories' });
   });
   const lesson = lessonById(w.lessonId);
   if (w.phase === 'values' && lesson) e.islandDays.forEach((d) => out.push({ ...base, group: 'island', date: dayOf(d), time: e.islandTime, title: `فيديو الجزيرة: ${w.title}`, link: `/lesson/${encodeURIComponent(lesson.id)}` }));

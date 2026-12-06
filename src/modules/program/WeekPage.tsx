@@ -102,7 +102,7 @@ export function WeekPage() {
       {isValue && (
         <section>
           <div className="section-head"><h3>🌙 قصص الأسبوع</h3><Link className="link" to="/stories">كل القصص</Link></div>
-          {stories.length ? <div className="stack">{stories.map((s) => <Link key={s.id} to={`/stories/read/${s.id}`} className="h-row"><span className="tile-icon lg">{s.cover.art.emoji}</span><span><div className="t">{s.title}</div><div className="d">{s.lesson}</div></span><ChevronLeft size={18} className="chev" /></Link>)}</div> : <div className="card small muted">قصص «{w.title}» هتظهر هنا لما الـ 60 قصة يتضافوا. اختاري أي قصة الليلة واربطيها بالقيمة.</div>}
+          {stories.length ? <div className="stack">{stories.map((s) => <Link key={s.id} to={`/stories/${s.id}`} className="h-row"><span className="tile-icon lg">{s.cover.art.emoji}</span><span><div className="t">{s.title}</div><div className="d">{s.lesson}</div></span><ChevronLeft size={18} className="chev" /></Link>)}</div> : <div className="card small muted">قصص «{w.title}» هتظهر هنا لما الـ 60 قصة يتضافوا. اختاري أي قصة الليلة واربطيها بالقيمة.</div>}
         </section>
       )}
 

@@ -8,3 +8,7 @@ export const IMG = {
   outings: './brand/heroes/outings.webp',
   islamic: './brand/heroes/islamic.webp',
 };
+
+/** Resolves a public file path; the single-file build embeds files into window.__EM_ASSETS__. */
+declare global { interface Window { __EM_ASSETS__?: Record<string, string> } }
+export const asset = (path: string) => (typeof window !== 'undefined' && window.__EM_ASSETS__?.[path]) || path;

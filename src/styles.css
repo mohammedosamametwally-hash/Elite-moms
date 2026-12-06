@@ -340,3 +340,11 @@ textarea.input { min-height: 88px; }
 .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .select { appearance: none; width: 100%; min-width: 0; }
 .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+/* picture stories (text inside the image) */
+.story-page { position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--glass-shadow); background: var(--surface-2); aspect-ratio: 941 / 1672; width: 100%; max-width: 520px; margin-inline: auto; touch-action: pan-y pinch-zoom; user-select: none; }
+.story-page img { width: 100%; height: 100%; object-fit: contain; display: block; -webkit-user-drag: none; }
+.story-page .zone { position: absolute; top: 0; bottom: 0; width: 28%; background: transparent; border: 0; }
+.story-page .zone.next { left: 0; } .story-page .zone.prev { right: 0; }
+.h-row .art.cover:has(img) { aspect-ratio: 3 / 4; border-radius: 12px; }
+.h-row .art.cover img { object-position: top; }
