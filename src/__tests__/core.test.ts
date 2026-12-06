@@ -1,0 +1,80 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { setStorageBackend } from '../core/storage/collection';
+import { addDays, localDate, weekday } from '../core/ids';
+import { applyPlan, calendarEvents } from '../core/calendar/calendar';
+import { expandSchedules, type ScheduleItem } from '../core/calendar/schedules';
+import { buildIcs } from '../core/calendar/ics';
+import { WEEKS, TOTAL_WEEKS, FOUNDATIONS, VALUE_WEEKS } from '../modules/program/programData';
+import { AKHLAQ_LESSONS, ALL_LESSONS } from '../modules/islam/registry';
+import { SITUATIONS } from '../modules/situations/situationsData';
+import { occurrences, saveTradition } from '../modules/traditions/traditionsData';
+import { VACCINES, vaccineDate, bandFor } from '../modules/child/childData';
+import { SURAHS } from '../modules/islands/quranData';
+import { ACTIVITIES } from '../modules/activities/activitiesData';
+import { PLACES } from '../modules/outings/outingsData';
+import { pathLayout } from '../ui/StarTrack';
+
+const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
+beforeEach(() => setStorageBackend(mem()));
+
+describe('program', () => {
+  it('has 50 consecutive weeks: 10 foundations, feelings, 39 values', () => {
+    expect(TOTAL_WEEKS).toBe(50);
+    expect(FOUNDATIONS).toHaveLength(10);
+    expect(VALUE_WEEKS).toHaveLength(39);
+    expect(WEEKS.map((w) => w.n)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
+  });
+  it('every week points to an existing lesson', () => {
+    for (const w of WEEKS) expect(ALL_LESSONS.some((l) => l.id === w.lessonId), `week ${w.n}`).toBe(true);
+  });
+});
+
+describe('religious text rule', () => {
+  it('only the owner-supplied verse texts are present in Akhlaq lessons', () => {
+    const texts = ALL_LESSONS.map((l) => l.evidence).filter((e) => e?.text).map((e) => e!.ref);
+    expect(texts.length).toBeGreaterThan(0);
+    for (const r of texts) expect(r).toMatch(/النساء|التوبة/);
+  });
+  it('akhlaq lessons: 47', () => expect(AKHLAQ_LESSONS.length).toBe(47));
+});
+
+describe('calendar', () => {
+  it('applyPlan replaces future planned events but keeps done ones', () => {
+    const t = localDate();
+    const ev = (d: string, title: string) => ({ date: d, group: 'program' as const, groupTitle: 'g', title, childIds: [] });
+    applyPlan('p', [ev(t, 'a'), ev(addDays(t, 1), 'b')]);
+    const a = calendarEvents.all().find((e) => e.title === 'a')!;
+    calendarEvents.patch(a.id, { status: 'done' });
+    applyPlan('p', [ev(t, 'a'), ev(addDays(t, 2), 'c')]);
+    const titles = calendarEvents.all().map((e) => e.title).sort();
+    expect(titles).toEqual(['a', 'c']);
+  });
+  it('expands weekly schedules and exports RRULE', () => {
+    const it0: ScheduleItem = { id: 's', updatedAt: '', childId: 'k', title: 'تمرين', kind: 'training', repeat: 'weekly', days: [1, 3], time: '17:00' };
+    const from = '2026-01-04';
+    const occ = expandSchedules([it0], from, addDays(from, 13));
+    expect(occ).toHaveLength(4);
+    expect(occ.every((o) => [1, 3].includes(weekday(o.date)))).toBe(true);
+    expect(buildIcs([], [it0], () => 'سارة')).toContain('RRULE:FREQ=WEEKLY;BYDAY=MO,WE');
+  });
+});
+
+describe('traditions', () => {
+  it('weekly occurrences land on the chosen day', () => {
+    const o = occurrences({ rhythm: 'weekly', day: 5, date: '2026-01-01' }, '2026-01-01', 4);
+    expect(o).toHaveLength(4);
+    expect(o.every((d) => weekday(d) === 5)).toBe(true);
+  });
+  it('saving creates calendar events', () => {
+    saveTradition({ icon: '🗣️', title: 'قعدة الجمعة', rhythm: 'weekly', how: 'x', day: 5, date: localDate(), childIds: [] });
+    expect(calendarEvents.all().filter((e) => e.group === 'tradition').length).toBe(26);
+  });
+});
+
+describe('content', () => {
+  it('24 situations, each with 3 steps', () => { expect(SITUATIONS).toHaveLength(24); SITUATIONS.forEach((s) => expect(s.now).toHaveLength(3)); });
+  it('Juz Amma + Fatiha = 38 surahs', () => expect(SURAHS).toHaveLength(38));
+  it('imported data', () => { expect(ACTIVITIES).toHaveLength(73); expect(PLACES).toHaveLength(432); });
+  it('vaccine dates from birth', () => { expect(vaccineDate('2025-01-01', 0)).toBe('2025-01-01'); expect(VACCINES[0].days).toBe(0); expect(bandFor(30)?.from).toBe(24); });
+  it('star track compresses', () => expect(pathLayout(60)).toEqual({ slots: 20, perSlot: 3 }));
+});
