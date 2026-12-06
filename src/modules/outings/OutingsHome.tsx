@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Art, FavButton, HeroScreen, OriginBadge, Purpose, Search, Seg, matches } from '../../ui/kit';
 import { IMG } from '../../ui/assets';
-import { AREAS, BRANCHES, FREE_OUTINGS, GOVERNORATES, PLACES, PLACE_CATEGORIES } from './outingsData';
+import { AREAS, BRANCHES, FREE_OUTINGS, GOVERNORATES, PLACES, PLACE_CATEGORIES, PRICES, priceLabel } from './outingsData';
 
 /** All places (no age filter): governorate → area → indoor/outdoor → category. */
 export function OutingsHome() {
@@ -46,7 +46,7 @@ export function OutingsHome() {
               <Link key={p.id} to={`/outings/${p.id}`} className="h-row">
                 <Art media={p.image} size={36} />
                 <span style={{ minWidth: 0 }}><div className="t">{p.name} <OriginBadge origin={p.origin} inline /></div><div className="d">{p.area} • {p.venueType ?? ''}</div>
-                  <div className="tags" style={{ marginTop: 4 }}><span className="tag">{PLACE_CATEGORIES.find((c) => c.id === p.categoryId)?.icon} {PLACE_CATEGORIES.find((c) => c.id === p.categoryId)?.name}</span></div></span>
+                  <div className="tags" style={{ marginTop: 4 }}><span className="tag">{PLACE_CATEGORIES.find((c) => c.id === p.categoryId)?.icon} {PLACE_CATEGORIES.find((c) => c.id === p.categoryId)?.name}</span>{priceLabel(p.id) && <span className="tag star">{priceLabel(p.id)}</span>}{PRICES[p.id]?.offer && <span className="tag ok">عرض</span>}</div></span>
                 <FavButton kind="place" id={p.id} />
               </Link>
             ))}

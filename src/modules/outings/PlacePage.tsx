@@ -5,7 +5,7 @@ import { Art, Empty, FavButton, Screen } from '../../ui/kit';
 import { AddToCalendar } from '../../ui/AddToCalendar';
 import { AddPhotoButton } from '../../ui/photos';
 import { useActiveChild } from '../../core/children/children';
-import { PLACE_CATEGORIES, PRICES, branchesOf, placeById } from './outingsData';
+import { PLACE_CATEGORIES, PRICES, branchesOf, placeById, priceLabel, priceWas } from './outingsData';
 
 export function PlacePage() {
   const { id = '' } = useParams();
@@ -22,7 +22,7 @@ export function PlacePage() {
       {p.description && <section className="card"><p style={{ lineHeight: 1.9 }}>{p.description}</p></section>}
       <div className="facts">
         {p.venueType && <div className="fact"><small>المكان</small><b>{p.venueType}</b></div>}
-        <div className="fact"><small>السعر</small><b>{PRICES[p.id] ?? 'قريبًا'}</b></div>
+        <div className="fact"><small>السعر يبدأ</small><b>{priceLabel(p.id)?.replace(/^من /, '') ?? 'اسألي المكان'}</b>{priceWas(p.id) && <small style={{ textDecoration: 'line-through' }}>{priceWas(p.id)}</small>}</div>
         <div className="fact"><small>الفروع</small><b>{Math.max(1, branches.length)}</b></div>
       </div>
       <section className="card flat list">
@@ -37,6 +37,7 @@ export function PlacePage() {
           </a>
         ))}
       </section>
+      {PRICES[p.id]?.offer && <div className="notice ok small">🏷️ عليه عرض دلوقتي{PRICES[p.id]?.url && <> — <a className="link" href={PRICES[p.id]!.url} target="_blank" rel="noopener noreferrer">التفاصيل</a></>}</div>}
       <div className="notice info small">المواعيد والأسعار ممكن تتغير — اتأكدي قبل ما تروحي.</div>
       <div className="action-bar">
         <button className="btn primary" onClick={() => setCal(true)}><CalendarPlus size={18} /> خروجة في التقويم</button>

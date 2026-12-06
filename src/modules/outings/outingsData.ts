@@ -1,5 +1,6 @@
 import type { DataOrigin, Media } from '../../content/types';
 import data from '../../content/imported/places.json';
+import priceData from '../../content/imported/prices.json';
 export interface Place {
   id: string; name: string; nameEn?: string; categoryId: string; description?: string; governorate: string; area: string; address?: string;
   ageMin?: number; ageMax?: number; image: Media; socialUrl?: string; venueType?: string; workingHours?: string; phone?: string; origin: DataOrigin;
@@ -13,8 +14,13 @@ export const PLACE_CATEGORIES = d.categories;
 export const placeById = (id: string) => PLACES.find((p) => p.id === id);
 export const branchesOf = (id: string) => BRANCHES.filter((b) => b.placeId === id);
 export const GOVERNORATES = [...new Set(AREAS.map((a) => a.governorate))].sort((a, b) => a.localeCompare(b, 'ar'));
-/** Prices file is coming from the owner — keyed by place id. */
-export const PRICES: Record<string, string> = {};
+/** Starting prices (EGP) from the owner's Kidzapp sheet, only for places in both. `from: null` = no price listed. */
+export interface Price { from: number | null; was?: number; offer: boolean; url?: string }
+export const PRICES = (priceData as unknown as { prices: Record<string, Price> }).prices;
+const egp = (n: number) => `${n.toLocaleString('ar-EG')} ج.م`;
+/** Short label: «من 150 ج.م», or undefined when the sheet has no price. */
+export const priceLabel = (id: string) => { const p = PRICES[id]; return p?.from ? `من ${egp(p.from)}` : undefined; };
+export const priceWas = (id: string) => { const p = PRICES[id]; return p?.was ? egp(p.was) : undefined; };
 
 /** Outings that cost nothing — ideas, not venues. */
 export const FREE_OUTINGS: { icon: string; title: string; how: string }[] = [

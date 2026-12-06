@@ -11,7 +11,7 @@ import { occurrences, saveTradition } from '../modules/traditions/traditionsData
 import { VACCINES, vaccineDate, bandFor } from '../modules/child/childData';
 import { SURAHS } from '../modules/islands/quranData';
 import { ACTIVITIES } from '../modules/activities/activitiesData';
-import { PLACES } from '../modules/outings/outingsData';
+import { PLACES, PRICES, priceLabel } from '../modules/outings/outingsData';
 import { pathLayout } from '../ui/StarTrack';
 
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
@@ -76,5 +76,14 @@ describe('content', () => {
   it('Juz Amma + Fatiha = 38 surahs', () => expect(SURAHS).toHaveLength(38));
   it('imported data', () => { expect(ACTIVITIES).toHaveLength(73); expect(PLACES).toHaveLength(432); });
   it('vaccine dates from birth', () => { expect(vaccineDate('2025-01-01', 0)).toBe('2025-01-01'); expect(VACCINES[0].days).toBe(0); expect(bandFor(30)?.from).toBe(24); });
+  it('prices: only app places, zero means not listed', () => {
+    const ids = new Set(PLACES.map((p) => p.id));
+    expect(Object.keys(PRICES).every((id) => ids.has(id))).toBe(true);
+    expect(Object.keys(PRICES)).toHaveLength(307);
+    expect(Object.values(PRICES).filter((p) => p.from).length).toBe(161);
+    expect(Object.values(PRICES).every((p) => p.from === null || p.from > 0)).toBe(true);
+    expect(priceLabel('place-p002')).toContain('١٥٠');
+    expect(priceLabel('place-p001')).toBeUndefined();
+  });
   it('star track compresses', () => expect(pathLayout(60)).toEqual({ slots: 20, perSlot: 3 }));
 });
