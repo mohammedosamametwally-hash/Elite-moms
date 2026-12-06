@@ -11,7 +11,8 @@ function serviceWorker(): Plugin {
     generateBundle(_o, bundle) {
       const pub = resolve(__dirname, 'public');
       const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(resolve(d, e.name)) : [resolve(d, e.name)]));
-      const publicFiles = walk(pub).map((f) => relative(pub, f).split('\\').join('/'));
+      // Story and place images are cached when first viewed (see sw-template.js), not at install.
+      const publicFiles = walk(pub).map((f) => relative(pub, f).split('\\').join('/')).filter((f) => !/^(stories|places)\//.test(f));
       const files = ['./', ...Object.keys(bundle), ...publicFiles].map((f) => (f === './' ? f : `./${f}`));
       const template = readFileSync(resolve(__dirname, 'sw-template.js'), 'utf8');
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: template.replace('__PRECACHE__', JSON.stringify(files)).replace('__VERSION__', Date.now().toString(36)) });

@@ -111,11 +111,15 @@ describe('content', () => {
     expect(distanceTo(maadi, { ...p, area: MOBILE_AREA, governorate: 'جميع المحافظات' }, [])).toBeUndefined();
     expect(distanceTo(maadi, { ...p, area: 'المعادي', governorate: 'القاهرة' }, [])).toBeLessThan(1);
   });
-  it('picture stories: files exist, cover + pages, linked to program value', () => {
-    const real = STORIES.filter((s) => s.pictureOnly);
-    expect(real.map((s) => s.id)).toEqual(['story-istiaffaf', 'story-shukr-alnema']);
-    for (const s of real) for (const m of [s.cover, ...s.pages.map((p) => p.image)]) expect(existsSync(`public/${m.path!.slice(2)}`), m.path).toBe(true);
-    expect(storiesForValue('ترك الإسراف').map((s) => s.id)).toContain('story-shukr-alnema');
+  it('58 stories from the Drive: cover + 3 illustrated pages, files exist, no mock left', () => {
+    expect(STORIES).toHaveLength(58);
+    expect(STORIES.every((s) => s.origin === 'production')).toBe(true);
+    for (const s of STORIES) {
+      expect(s.pages).toHaveLength(3);
+      expect(s.pages.every((p) => p.text && p.text.length > 40)).toBe(true);
+      for (const m of [s.cover, ...s.pages.map((p) => p.image)]) expect(existsSync(`public/${m.path!.slice(2)}`), m.path).toBe(true);
+    }
+    expect(storiesForValue('الصدق').map((s) => s.title)).toContain('الصدق');
   });
   it('quran: every surah has a video; chunks cover every ayah once', () => {
     expect(SURAHS.every((x) => SURAH_VIDEOS[x.n]?.length)).toBe(true);

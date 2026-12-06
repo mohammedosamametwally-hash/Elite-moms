@@ -1,5 +1,6 @@
 // Builds one self-contained HTML (JS, CSS and brand images inlined) from dist/.
-import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, extname } from 'node:path';
 const dist = 'dist';
 let html = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -16,10 +17,15 @@ html = html.replace(/<script type="module" crossorigin src="\.?\/?(assets\/[^"]+
 });
 html = html.replace(/<link rel="manifest"[^>]*>/, '');
 // Files referenced by runtime-built paths (stories) go into a lookup the app reads via asset().
-const runtime = existsSync(join(dist, 'stories')) ? walk(join(dist, 'stories')).map((f) => f.slice(dist.length + 1).replace(/\\/g, '/')) : [];
-const map = Object.fromEntries(runtime.map((p) => [`./${p}`, dataUri(p)]));
+const runtime = ['stories', 'places'].filter((d) => existsSync(join(dist, d))).flatMap((d) => walk(join(dist, d))).map((f) => f.slice(dist.length + 1).replace(/\\/g, '/'));
+// Embed smaller copies of story/place images (PWA keeps full size); falls back to originals without Python/Pillow.
+const small = 'dist-small';
+let smallOk = false;
+try { rmSync(small, { recursive: true, force: true }); execFileSync('python3', ['scripts/shrink-images.py', dist, small], { stdio: 'inherit' }); smallOk = true; } catch { console.warn('shrink skipped: embedding full-size images'); }
+const smallUri = (p) => (smallOk && existsSync(join(small, p)) ? `data:${mime[extname(p)]};base64,${readFileSync(join(small, p)).toString('base64')}` : dataUri(p));
+const map = Object.fromEntries(runtime.map((p) => [`./${p}`, smallUri(p)]));
 html = html.replace('<head>', `<head><script>window.__EM_ASSETS__=${JSON.stringify(map)}</script>`);
 html = html.replace(/href="\.\/(icon-192\.png|apple-touch-icon\.png)"/g, (_, p) => `href="${dataUri(p)}"`);
 const out = 'elite-moms-ana-wa-tifli.html';
 writeFileSync(out, html);
-console.log(`${out}: ${(html.length / 1024 / 1024).toFixed(2)} MB, ${images.length} brand images + ${runtime.length} story images inlined`);
+console.log(`${out}: ${(html.length / 1024 / 1024).toFixed(2)} MB, ${images.length} brand images + ${runtime.length} story/place images inlined`);

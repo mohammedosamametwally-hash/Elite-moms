@@ -18,12 +18,12 @@ export function StoriesHome() {
   return (
     <HeroScreen title="قصص قبل النوم" sub="كل حكاية قيمة… وكل قيمة حكاية" image={IMG.stories}>
       <Purpose title="ليه قصة كل ليلة؟" points={['قيمة الأسبوع', 'وقت هادي معاكي', '3 أسئلة بعد القصة', 'خيال ولغة']} />
-      <div className="notice">📚 مكتبة الـ60 قصة جاية قريب — اللي معلَّم «تجريبي» هيتبدّل بالقصص الأصلية.</div>
       <Search value={q} onChange={setQ} placeholder="دوري على قصة أو قيمة" />
-      <div className="chips" style={{ overflowX: 'auto', flexWrap: 'nowrap' }}>
+      {values.length <= 12 && <div className="chips" style={{ overflowX: 'auto', flexWrap: 'nowrap' }}>
         <button className="chip-btn" aria-pressed={!value} onClick={() => setValue('')}>الكل</button>
         {values.map((v) => <button key={v} className="chip-btn" aria-pressed={value === v} onClick={() => setValue(v)}>{v}</button>)}
-      </div>
+      </div>}
+      <div className="small muted">{list.length} قصة</div>
       <div className="stack">
         {(forAge.length ? forAge : list).map((s) => (
           <Link key={s.id} to={`/stories/${s.id}`} className="h-row">

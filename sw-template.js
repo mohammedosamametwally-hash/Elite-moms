@@ -14,7 +14,7 @@ self.addEventListener('fetch', (e) => {
   if (r.mode === 'navigate') { e.respondWith(fetch(r).catch(async () => (await caches.match('./')) || Response.error())); return; }
   const media = r.destination === 'image';
   e.respondWith(caches.match(r).then((hit) => {
-    const net = fetch(r).then((res) => { if (res && (res.ok || res.type === 'opaque')) { const cp = res.clone(); caches.open(media ? MEDIA : SHELL).then((c) => c.put(r, cp)).then(() => media && trim(MEDIA, 150)); } return res; }).catch(() => hit);
+    const net = fetch(r).then((res) => { if (res && (res.ok || res.type === 'opaque')) { const cp = res.clone(); caches.open(media ? MEDIA : SHELL).then((c) => c.put(r, cp)).then(() => media && trim(MEDIA, 500)); } return res; }).catch(() => hit);
     return hit || net;
   }));
 });

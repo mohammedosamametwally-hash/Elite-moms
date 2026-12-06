@@ -355,3 +355,4 @@ textarea.input { min-height: 88px; }
 .surah-card::after { content: '۞'; position: absolute; font-size: 160px; opacity: .08; inset-inline-end: -10px; bottom: -40px; }
 .surah-card .sc-name { font-family: 'Amiri', serif; font-size: 44px; line-height: 1.2; }
 .surah-card .sc-sub { font-size: 14px; opacity: .9; margin-bottom: 6px; }
+.story-illus { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--glass-shadow); background: var(--surface-2); aspect-ratio: 1369 / 1149; object-fit: contain; }

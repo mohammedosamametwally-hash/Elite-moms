@@ -6,3 +6,4 @@ dist
 !.env.example
 elite-moms-ana-wa-tifli.html
 *.bundle
+dist-small/
