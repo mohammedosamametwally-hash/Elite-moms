@@ -22,7 +22,5 @@ function serviceWorker(): Plugin {
 export default defineConfig({
   plugins: [react(), serviceWorker()],
   base: './',
-  // The single-file build cannot load lazy chunks from file://, so it folds them into one script.
-  build: process.env.SINGLE ? { rollupOptions: { output: { inlineDynamicImports: true } } } : undefined,
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 } as Parameters<typeof defineConfig>[0]);

@@ -3,12 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { Collection, type Entity } from '../storage/collection';
 import { useCollection } from '../storage/useCollection';
 import { ageInYears } from './age';
-import type { GoalId } from './goals';
-export interface Child extends Entity {
-  name: string; birthDate?: string; avatar: string; gender?: 'boy' | 'girl';
-  /** Optional setup (skippable): 1–3 goals, interests, minutes a day together. */
-  goals?: GoalId[]; interests?: string[]; dailyMinutes?: number; setupAt?: string;
-}
+export interface Child extends Entity { name: string; birthDate?: string; avatar: string; gender?: 'boy' | 'girl' }
 export const children = new Collection<Child>('children', 'children');
 const KEY = 'em:activeChild';
 let active: string | null = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();

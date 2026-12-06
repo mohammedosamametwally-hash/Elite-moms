@@ -148,8 +148,7 @@ export function Seg<T extends string>({ value, onChange, options }: { value: T; 
   return <div className="seg" role="tablist">{options.map((o) => <button key={o.id} role="tab" aria-selected={value === o.id} onClick={() => onChange(o.id)}>{o.label}</button>)}</div>;
 }
 
-import { normalizeAr } from '../core/text';
-export { normalizeAr };
+export function normalizeAr(s: string) { return s.toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim(); }
 export const matches = (q: string, ...f: (string | undefined)[]) => { const n = normalizeAr(q); return !n || f.some((x) => x && normalizeAr(x).includes(n)); };
 
 export function useOnline() {

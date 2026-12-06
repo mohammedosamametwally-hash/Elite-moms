@@ -26,8 +26,6 @@ import { VideosHome } from './modules/videos/VideosHome';
 import { KidPlayer } from './modules/videos/KidPlayer';
 import { ChildPage } from './modules/child/ChildPage';
 import { ChildrenPage } from './modules/child/ChildrenPage';
-import { SearchPage } from './modules/discover/SearchPage';
-import { AssistantPage } from './modules/assistant/AssistantPage';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -79,8 +77,6 @@ export function App() {
           <Route path="/videos/play/:id" element={<KidPlayer />} />
           <Route path="/child" element={<ChildPage />} />
           <Route path="/children" element={<ChildrenPage />} />
-          <Route path="/search" element={<SearchPage />} />
-          <Route path="/assistant" element={<AssistantPage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </div>

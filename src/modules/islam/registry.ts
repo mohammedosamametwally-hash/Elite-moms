@@ -11,7 +11,7 @@ import { FOUNDATION_LESSONS } from './foundations';
 import type { AkhlaqSpec, Lesson } from './types';
 
 export const AKHLAQ = akhlaqJson as unknown as Record<string, AkhlaqSpec>;
-export const SESSION_LESSONS: Lesson[] = [...Object.values(lessonsJson as unknown as Record<string, Lesson>), ...FOUNDATION_LESSONS];
+const SESSION_LESSONS: Lesson[] = [...Object.values(lessonsJson as unknown as Record<string, Lesson>), ...FOUNDATION_LESSONS];
 
 export interface IslandPlace {
   id: string; name: string; subtitle: string;

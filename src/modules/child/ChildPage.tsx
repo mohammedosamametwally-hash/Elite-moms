@@ -14,8 +14,6 @@ import { lessonProgress } from '../islam/progress';
 import { surahProgress } from '../islands/quranData';
 import { weekProgress } from '../program/programStore';
 import { agreements } from '../rewards/rewardsData';
-import { ChildSetup } from './ChildSetup';
-import { GOALS } from '../../core/children/goals';
 import { bandFor, growth, MEMORY_MILESTONES, VACCINES, vaccineDate, vaccinesDone } from './childData';
 
 type Tab = 'growth' | 'health' | 'schedule' | 'memories' | 'journey';
@@ -23,17 +21,9 @@ type Tab = 'growth' | 'health' | 'schedule' | 'memories' | 'journey';
 export function ChildPage() {
   const { child, age } = useActiveChild();
   const [tab, setTab] = useState<Tab>('growth');
-  const [setup, setSetup] = useState(false);
   if (!child) return <Screen title="ملف طفلي" back="/"><Empty icon="👶" text="أضيفي طفلك الأول"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty></Screen>;
   return (
     <Screen title={child.name} sub={ageText(age)} back="/" actions={<ChildSwitcher />}>
-      <section className="card row" style={{ alignItems: 'flex-start' }}>
-        <span className="grow"><b className="small">أهدافنا</b>
-          <div className="tags" style={{ marginTop: 6 }}>{child.goals?.length ? child.goals.map((g) => <span key={g} className="tag rose">{GOALS[g].icon} {GOALS[g].label}</span>) : <span className="small muted">لسه ما اخترتيش — اختاري عشان الاقتراحات تبقى على مقاسه</span>}</div>
-          {child.dailyMinutes && <div className="small muted" style={{ marginTop: 6 }}>⏱️ {child.dailyMinutes} دقيقة في اليوم</div>}</span>
-        <button className="btn soft sm" onClick={() => setSetup(true)}>{child.goals?.length ? 'تعديل' : 'اختاري'}</button>
-      </section>
-      <ChildSetup child={child} open={setup} onClose={() => setSetup(false)} />
       <Seg value={tab} onChange={setTab} options={[{ id: 'growth', label: 'النمو' }, { id: 'health', label: 'الصحة' }, { id: 'schedule', label: 'جدوله' }, { id: 'memories', label: 'ذكريات' }, { id: 'journey', label: 'رحلته' }]} />
       {tab === 'growth' && <Growth child={child} />}
       {tab === 'health' && <Health child={child} />}

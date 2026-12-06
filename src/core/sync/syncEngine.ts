@@ -5,7 +5,6 @@ const anon = import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined;
 let accessToken: string | null = null;
 /** Called by the host app's auth layer after sign-in. */
 export function setAccessToken(t: string | null) { accessToken = t; void flush(); }
-export const getAccessToken = () => accessToken;
 export const syncConfigured = () => Boolean(url && anon);
 /** Generic row: the record lives in `data`; family_id is filled server-side from the signed-in user. */
 export function toRow(p: Record<string, unknown>) { return { id: p.id, updated_at: p.updatedAt, deleted: Boolean(p.deleted), data: p }; }
