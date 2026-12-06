@@ -15,6 +15,8 @@ import { PLACES, PRICES, priceLabel } from '../modules/outings/outingsData';
 import { pathLayout } from '../ui/StarTrack';
 import { STORIES, storiesForValue } from '../modules/stories/storiesData';
 import { existsSync } from 'node:fs';
+import { chunksFor, planEvents, portionFor, sittings, suggestFor, type QuranPlan } from '../modules/islands/quranPlan';
+import { SURAH_VIDEOS, TOTAL_AYAHS } from '../modules/islands/quranData';
 import { AREA_CENTERS, MOBILE_AREA, distanceTo, inPriceFilter, km } from '../modules/outings/nearby';
 import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 
@@ -117,6 +119,33 @@ describe('content', () => {
     expect(real.map((s) => s.id)).toEqual(['story-istiaffaf', 'story-shukr-alnema']);
     for (const s of real) for (const m of [s.cover, ...s.pages.map((p) => p.image)]) expect(existsSync(`public/${m.path!.slice(2)}`), m.path).toBe(true);
     expect(storiesForValue('ترك الإسراف').map((s) => s.id)).toContain('story-shukr-alnema');
+  });
+  it('quran: every surah has a video; chunks cover every ayah once', () => {
+    expect(SURAHS.every((x) => SURAH_VIDEOS[x.n]?.length)).toBe(true);
+    for (const p of [1, 3, 5, 9]) {
+      const cs = chunksFor(p);
+      expect(cs.reduce((t, c) => t + c.to - c.from + 1, 0)).toBe(TOTAL_AYAHS);
+      expect(cs.every((c) => c.to - c.from + 1 <= p)).toBe(true);
+    }
+  });
+  it('quran plan fits the chosen months, nothing new on review day, done portions skipped', () => {
+    const start = '2026-01-03';
+    const { n } = sittings(start, 6, [6, 0, 1, 2, 3], 5);
+    const portion = portionFor(n);
+    expect(chunksFor(portion).length).toBeLessThanOrEqual(n);
+    expect(suggestFor(3).months).toBe(12);
+    const plan: QuranPlan = { id: 'k', updatedAt: '', childId: 'k', startDate: start, months: 6, days: [6, 0, 1, 2, 3], time: '17:00', reviewDay: 5, reps: 7, mother: 'own', portion, active: true };
+    const { events, end } = planEvents(plan, 'يوسف', new Set(), start);
+    const mem = events.filter((e) => e.notes?.startsWith('chunk:'));
+    expect(mem).toHaveLength(chunksFor(portion).length);
+    expect(mem.every((e) => weekday(e.date) !== 5)).toBe(true);
+    expect(events.some((e) => e.notes === 'tasmee' && weekday(e.date) === 5)).toBe(true);
+    expect(events.some((e) => e.notes === 'mother')).toBe(true);
+    const [y, m, d] = start.split('-').map(Number);
+    expect(end! < localDate(new Date(y, m - 1 + 6, d, 12))).toBe(true);
+    const first = chunksFor(portion).slice(0, 5).map((c) => c.key);
+    const again = planEvents(plan, 'يوسف', new Set(first), start).events.filter((e) => e.notes?.startsWith('chunk:'));
+    expect(again).toHaveLength(mem.length - 5);
   });
   it('star track compresses', () => expect(pathLayout(60)).toEqual({ slots: 20, perSlot: 3 }));
 });

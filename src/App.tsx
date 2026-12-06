@@ -10,6 +10,7 @@ import { IslandsHome } from './modules/islands/IslandsHome';
 import { AkhlaqIsland } from './modules/islands/AkhlaqIsland';
 import { QuranIsland } from './modules/islands/QuranIsland';
 import { AdhkarIsland } from './modules/islands/AdhkarIsland';
+import { SurahPage } from './modules/islands/SurahPage';
 import { LessonPage } from './modules/islam/LessonPage';
 import { LessonPlayer } from './modules/islam/LessonPlayer';
 import { StoriesHome } from './modules/stories/StoriesHome';
@@ -58,6 +59,7 @@ export function App() {
           <Route path="/islands" element={<IslandsHome />} />
           <Route path="/islands/akhlaq" element={<AkhlaqIsland />} />
           <Route path="/islands/quran" element={<QuranIsland />} />
+          <Route path="/islands/quran/:n" element={<SurahPage />} />
           <Route path="/islands/adhkar" element={<AdhkarIsland />} />
           <Route path="/islam/lesson/:id" element={<LessonPage />} />
           <Route path="/lesson/:id" element={<LessonPlayer />} />
