@@ -13,6 +13,8 @@ import { SURAHS } from '../modules/islands/quranData';
 import { ACTIVITIES } from '../modules/activities/activitiesData';
 import { PLACES, PRICES, priceLabel } from '../modules/outings/outingsData';
 import { pathLayout } from '../ui/StarTrack';
+import { AREA_CENTERS, MOBILE_AREA, distanceTo, inPriceFilter, km } from '../modules/outings/nearby';
+import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
 beforeEach(() => setStorageBackend(mem()));
@@ -84,6 +86,29 @@ describe('content', () => {
     expect(Object.values(PRICES).every((p) => p.from === null || p.from > 0)).toBe(true);
     expect(priceLabel('place-p002')).toContain('١٥٠');
     expect(priceLabel('place-p001')).toBeUndefined();
+  });
+  it('price ranges: boundaries, unknown price hidden, budget', () => {
+    expect(inPriceFilter(200, '0-200')).toBe(true);
+    expect(inPriceFilter(200, '200-400')).toBe(false);
+    expect(inPriceFilter(201, '200-400')).toBe(true);
+    expect(inPriceFilter(5000, '1000+')).toBe(true);
+    expect(inPriceFilter(null, '0-200')).toBe(false);
+    expect(inPriceFilter(null, '')).toBe(true);
+    expect(inPriceFilter(300, 'budget', 300)).toBe(true);
+    expect(inPriceFilter(301, 'budget', 300)).toBe(false);
+  });
+  it('every area in the data has a centre', () => {
+    const missing = [...new Set([...AREAS.map((a) => a.area), ...BRANCHES.map((b) => b.area)])].filter((a) => a !== MOBILE_AREA && !AREA_CENTERS[a.trim()]);
+    expect(missing).toEqual([]);
+  });
+  it('nearest: area distances; mobile services count from their governorate', () => {
+    const maadi = AREA_CENTERS['المعادي'];
+    expect(km(maadi, AREA_CENTERS['مصر القديمة'])).toBeLessThan(km(maadi, AREA_CENTERS['الإسكندرية']));
+    const p = PLACES[0];
+    expect(distanceTo(maadi, { ...p, area: MOBILE_AREA, governorate: 'القاهرة' }, [])).toBeLessThan(15);
+    expect(distanceTo(AREA_CENTERS['الإسكندرية'], { ...p, area: MOBILE_AREA, governorate: 'القاهرة' }, [])).toBeGreaterThan(150);
+    expect(distanceTo(maadi, { ...p, area: MOBILE_AREA, governorate: 'جميع المحافظات' }, [])).toBeUndefined();
+    expect(distanceTo(maadi, { ...p, area: 'المعادي', governorate: 'القاهرة' }, [])).toBeLessThan(1);
   });
   it('star track compresses', () => expect(pathLayout(60)).toEqual({ slots: 20, perSlot: 3 }));
 });
