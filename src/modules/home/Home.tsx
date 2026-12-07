@@ -15,7 +15,7 @@ const SECTIONS: Feat[] = [
   { to: '/activities', icon: '🎨', title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'pink' },
   { to: '/outings', icon: '📍', title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'brown' },
   { to: '/traditions', icon: '🏡', title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'rose' },
-  { to: '/faith', icon: '🕌', title: 'أعرف ربي وديني', sub: 'دروس مع دليل للأم', tone: 'green' },
+  { to: '/learn', icon: '🕌', title: 'نتعلم سوا', sub: 'نعرف ربنا وديننا مع بعض', tone: 'green' },
   { to: '/islands/akhlaq', icon: '🏝️', title: 'جزيرة الأخلاق', sub: 'مواقف وفيديوهات', tone: 'blue' },
   { to: '/islands/quran', icon: '📗', title: 'جزيرة القرآن', sub: 'حفظ جزء عمّ', tone: 'green' },
   { to: '/islands/adhkar', icon: '🤲', title: 'جزيرة الأذكار', sub: 'ذكر في كل لحظة', tone: 'plum' },

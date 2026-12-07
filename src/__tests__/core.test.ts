@@ -5,6 +5,7 @@ import { applyPlan, calendarEvents } from '../core/calendar/calendar';
 import { expandSchedules, type ScheduleItem } from '../core/calendar/schedules';
 import { buildIcs } from '../core/calendar/ics';
 import { FAITH_GROUPS } from '../modules/islam/faithData';
+import { DOORS, TOPICS, SITUATIONS as LEARN_SITUATIONS, blocksFor, searchTopics, topicById } from '../modules/learn/data';
 import { AKHLAQ_LESSONS, ALL_LESSONS } from '../modules/islam/registry';
 import { SITUATIONS } from '../modules/situations/situationsData';
 import { occurrences, saveTradition } from '../modules/traditions/traditionsData';
@@ -22,6 +23,39 @@ import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
 beforeEach(() => setStorageBackend(mem()));
+
+describe('نتعلم سوا content', () => {
+  it('pilot: 6 topics, one per door, all five presentation modes', () => {
+    expect(TOPICS).toHaveLength(6);
+    expect(new Set(TOPICS.map((t) => t.door))).toEqual(new Set(DOORS.map((d) => d.id)));
+    expect(new Set(TOPICS.map((t) => t.mode))).toEqual(new Set(['story', 'conversation', 'practice', 'explore', 'activity']));
+  });
+  it('every record has the fields the spec requires and valid links', () => {
+    for (const t of TOPICS) {
+      expect(t.topic_id && t.version && t.title_parent && t.title_child && t.summary, t.topic_id).toBeTruthy();
+      expect(t.discover.length).toBeGreaterThan(0);
+      expect(t.blocks.length).toBeGreaterThan(0);
+      expect(t.parent_guide.expected_questions.length).toBeGreaterThan(0);
+      expect(t.parent_guide.if_not_engaged && t.parent_guide.alert && t.parent_guide.opener).toBeTruthy();
+      for (const r of t.ending.related) expect(topicById(r), r).toBeTruthy();
+    }
+    for (const s of LEARN_SITUATIONS) { for (const id of s.topics) expect(topicById(id), id).toBeTruthy(); if (s.also) expect(SITUATIONS.some((x) => `/situations/${x.id}` === s.also), s.also).toBe(true); }
+  });
+  it('no verse/hadith text before verification; nothing scored', () => {
+    for (const t of TOPICS) {
+      for (const e of t.evidence) if (e.status !== 'verified') expect(e.text).toBeNull();
+      const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+      for (const str of strings(t.blocks)) expect(str).not.toMatch(/[﴿﴾{}]|قال رسول الله|قال تعالى/);
+      expect(JSON.stringify([t.blocks, t.ending])).not.toMatch(/نقاط|درجة|درجات|\d\/\d|ترتيبك|كسبت/);
+    }
+  });
+  it('level adapts blocks without hiding the topic; search understands situations', () => {
+    const ikhlas = topicById('surah-ikhlas-meaning')!;
+    expect(blocksFor(ikhlas, '4-5').length).toBeLessThan(blocksFor(ikhlas, '9-10').length);
+    expect(searchTopics('ابني بيكدب')[0].topic_id).toBe('when-we-make-mistakes');
+    expect(searchTopics('الوضوء')[0].topic_id).toBe('wudu-step-by-step');
+  });
+});
 
 describe('faith section', () => {
   it('every lesson in «أعرف ربي وديني» exists, none twice', () => {

@@ -7,7 +7,7 @@ import { FAITH_GROUPS as GROUPS } from './faithData';
 
 export function FaithPage() {
   return (
-    <HeroScreen title="أعرف ربي وديني" sub="دروس تقعدي فيها مع طفلك — ومعاها دليل ليكي" image={IMG.islamic}>
+    <HeroScreen title="دروس النسخة السابقة" sub="للأم — هتتحول لشكل «نتعلم سوا» بعد المراجعة" image={IMG.islamic} back="/learn">
       <Purpose title="كل درس فيه" points={['خلفية ليكي', 'خطة الجلسة بالدقايق', 'أسئلة للطفل', 'نشاط تطبيقي']} />
       {GROUPS.map((g) => {
         const lessons = g.ids.map(lessonById).filter((l): l is NonNullable<typeof l> => Boolean(l));

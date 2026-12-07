@@ -356,3 +356,35 @@ textarea.input { min-height: 88px; }
 .surah-card .sc-name { font-family: 'Amiri', serif; font-size: 44px; line-height: 1.2; }
 .surah-card .sc-sub { font-size: 14px; opacity: .9; margin-bottom: 6px; }
 .story-illus { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--glass-shadow); background: var(--surface-2); aspect-ratio: 1369 / 1149; object-fit: contain; }
+
+/* «نتعلم سوا» — learning experiences */
+.h-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.mini-card { flex: none; width: 140px; display: grid; gap: 6px; justify-items: start; }
+.topic-card b { font-size: 16px; }
+.door { display: grid; gap: 4px; min-height: 120px; align-content: start; }
+.door-ic { font-size: 28px; }
+.topic-hero { border-radius: 24px; padding: 22px 16px; display: grid; justify-items: center; gap: 6px; background: linear-gradient(135deg, #fde2ef, #e3ecff); box-shadow: var(--glass-shadow); }
+.topic-hero span { font-size: 54px; } .topic-hero b { font-size: 22px; }
+.lp-scene { display: grid; gap: 12px; }
+.lp-art { border-radius: 24px; aspect-ratio: 16 / 10; display: grid; place-items: center; box-shadow: var(--glass-shadow); }
+.lp-art span { font-size: 72px; letter-spacing: 6px; }
+.lp-label { justify-self: start; background: var(--soft); color: var(--primary); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 800; }
+.lp-text { font-size: 19px; line-height: 2; font-weight: 600; white-space: pre-line; }
+.lp-q { font-size: 21px; line-height: 1.8; font-weight: 800; text-align: center; }
+.lp-step-title { font-size: 24px; font-weight: 800; text-align: center; }
+.lp-choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.lp-choices .chip-btn { min-height: 48px; font-size: 16px; }
+.lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lp-tile { display: grid; justify-items: center; gap: 4px; padding: 14px 6px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--glass-shadow); font-weight: 800; min-height: 96px; }
+.lp-tile span { font-size: 36px; }
+.lp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lp-card { min-height: 140px; border-radius: 22px; padding: 12px; display: grid; justify-items: center; align-content: center; gap: 6px; text-align: center; font-weight: 800; font-size: 15px; line-height: 1.6; background: var(--surface); border: 2px solid var(--line); box-shadow: var(--glass-shadow); transition: transform .25s, background .25s; }
+.lp-card .ic { font-size: 34px; } .lp-card small { color: var(--ink-2); font-weight: 600; }
+.lp-card.flip { background: linear-gradient(135deg, #e8f5ee, #fff4d6); border-color: var(--success); transform: rotateY(360deg); }
+.player-nav { display: flex; gap: 10px; justify-content: space-between; padding-top: 6px; }
+.player-nav .btn { flex: 1; min-height: 52px; }
+.scene-dots { display: flex; gap: 6px; justify-content: center; }
+.scene-dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); } .scene-dots i.on { background: var(--primary); }
+.step-dots { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.step-dots button { width: 14px; height: 14px; border-radius: 50%; background: var(--line); } .step-dots button.on { background: var(--primary); }
+@media (prefers-reduced-motion: reduce) { .lp-card { transition: none; } .lp-card.flip { transform: none; } }

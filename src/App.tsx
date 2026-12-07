@@ -5,6 +5,10 @@ import { ToastHost } from './ui/kit';
 import { Home } from './modules/home/Home';
 import { CalendarPage } from './modules/calendar/CalendarPage';
 import { FaithPage } from './modules/islam/FaithPage';
+import { LearnHome } from './modules/learn/LearnHome';
+import { DoorPage } from './modules/learn/DoorPage';
+import { TopicPage } from './modules/learn/TopicPage';
+import { Player } from './modules/learn/Player';
 import { AkhlaqIsland } from './modules/islands/AkhlaqIsland';
 import { QuranIsland } from './modules/islands/QuranIsland';
 import { AdhkarIsland } from './modules/islands/AdhkarIsland';
@@ -53,6 +57,10 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/faith" element={<FaithPage />} />
+          <Route path="/learn" element={<LearnHome />} />
+          <Route path="/learn/door/:id" element={<DoorPage />} />
+          <Route path="/learn/t/:id" element={<TopicPage />} />
+          <Route path="/learn/t/:id/play" element={<Player />} />
           <Route path="/islands/akhlaq" element={<AkhlaqIsland />} />
           <Route path="/islands/quran" element={<QuranIsland />} />
           <Route path="/islands/quran/:n" element={<SurahPage />} />
