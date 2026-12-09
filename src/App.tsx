@@ -26,6 +26,8 @@ import { SituationPage, SituationsHome } from './modules/situations/SituationsPa
 import { RewardsPage } from './modules/rewards/RewardsPage';
 import { VideosHome } from './modules/videos/VideosHome';
 import { KidPlayer } from './modules/videos/KidPlayer';
+import { CategoryPage as VideoCategoryPage } from './modules/videos/CategoryPage';
+import { ScreenTimeGuard } from './modules/videos/ScreenTimeGuard';
 import { ChildPage } from './modules/child/ChildPage';
 import { ChildrenPage } from './modules/child/ChildrenPage';
 
@@ -79,12 +81,14 @@ export function App() {
           <Route path="/rewards" element={<RewardsPage />} />
           <Route path="/videos" element={<VideosHome />} />
           <Route path="/videos/play/:id" element={<KidPlayer />} />
+          <Route path="/videos/c/:id" element={<VideoCategoryPage />} />
           <Route path="/child" element={<ChildPage />} />
           <Route path="/children" element={<ChildrenPage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </div>
       <TabBar />
+      <ScreenTimeGuard />
       <ToastHost />
     </HashRouter>
   );

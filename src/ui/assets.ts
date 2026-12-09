@@ -7,6 +7,7 @@ export const IMG = {
   activities: './brand/heroes/activities.webp',
   outings: './brand/heroes/outings.webp',
   islamic: './brand/heroes/islamic.webp',
+  videos: './brand/heroes/videos.webp',
 };
 
 /** Resolves a public file path; the single-file build embeds files into window.__EM_ASSETS__. */

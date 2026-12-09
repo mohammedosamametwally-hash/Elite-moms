@@ -27,14 +27,14 @@ export function Screen(props: { title: string; sub?: string; back?: string | boo
 }
 
 /** Section page in the «أنا» style: photo header with the title + glass cards over the blurred photo. */
-export function HeroScreen(props: { title: string; sub?: string; image?: string; back?: string | false; actions?: ReactNode; children: ReactNode }) {
+export function HeroScreen(props: { title: string; sub?: string; image?: string; back?: string | false; actions?: ReactNode; heroClass?: string; children: ReactNode }) {
   const nav = useNavigate();
   useEffect(() => { document.title = `${props.title} — Elite Moms`; }, [props.title]);
   const bg = { backgroundImage: props.image ? `url(${props.image})` : 'linear-gradient(160deg,#cf918d,#e7c1b6 55%,#f8e9e4)' };
   return (
     <div>
       {props.image && <div className="bg-photo" style={bg} aria-hidden />}
-      <header className="hero" style={bg}>
+      <header className={`hero ${props.heroClass ?? ''}`} style={bg}>
         <div className="hero-bar">
           {props.back !== false && <button className="glass-btn" aria-label="رجوع" onClick={() => nav(props.back || '/')}><ArrowRight size={20} /></button>}
           <span className="grow" />

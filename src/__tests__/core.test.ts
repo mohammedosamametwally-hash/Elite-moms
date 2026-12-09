@@ -5,6 +5,7 @@ import { applyPlan, calendarEvents } from '../core/calendar/calendar';
 import { expandSchedules, type ScheduleItem } from '../core/calendar/schedules';
 import { buildIcs } from '../core/calendar/ics';
 import { FAITH_GROUPS } from '../modules/islam/faithData';
+import { VIDEOS, VIDEO_CATEGORIES, fitsAge, addWatch, watchLog } from '../modules/videos/videosData';
 import { DOORS, TOPICS, SITUATIONS as LEARN_SITUATIONS, blocksFor, searchTopics, topicById } from '../modules/learn/data';
 import { AKHLAQ_LESSONS, ALL_LESSONS } from '../modules/islam/registry';
 import { SITUATIONS } from '../modules/situations/situationsData';
@@ -54,6 +55,25 @@ describe('نتعلم سوا content', () => {
     expect(blocksFor(ikhlas, '4-5').length).toBeLessThan(blocksFor(ikhlas, '9-10').length);
     expect(searchTopics('ابني بيكدب')[0].topic_id).toBe('when-we-make-mistakes');
     expect(searchTopics('الوضوء')[0].topic_id).toBe('wudu-step-by-step');
+  });
+});
+
+describe('videos from the sheet', () => {
+  it('402 videos in 9 categories, each with a lesson, a channel and a valid YouTube id', () => {
+    expect(VIDEO_CATEGORIES).toHaveLength(9);
+    expect(VIDEOS).toHaveLength(402);
+    expect(new Set(VIDEOS.map((v) => v.id)).size).toBe(402);
+    for (const v of VIDEOS) { expect(v.id).toMatch(/^[\w-]{11}$/); expect(v.lesson.length).toBeGreaterThan(3); expect(VIDEO_CATEGORIES.some((c) => c.id === v.category)).toBe(true); }
+  });
+  it('age filter: inside the band, or no band (movement) fits all', () => {
+    const math = VIDEOS.find((v) => v.category === 'math' && v.ageMin === 2)!;
+    expect(fitsAge(math, 4)).toBe(true); expect(fitsAge(math, 8)).toBe(false);
+    expect(VIDEOS.filter((v) => v.category === 'movement').every((v) => fitsAge(v, 1) && fitsAge(v, 12))).toBe(true);
+    expect(VIDEOS.filter((v) => fitsAge(v, 5)).length).toBeGreaterThan(100);
+  });
+  it('watch log adds seconds and marks done near the end', () => {
+    addWatch('k', 'abc', 100, 300, 100); addWatch('k', 'abc', 180, 300, 280);
+    const w = watchLog.get('k:abc')!; expect(w.seconds).toBe(280); expect(w.done).toBe(true);
   });
 });
 

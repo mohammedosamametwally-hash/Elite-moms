@@ -1,59 +1,63 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Play, Plus, Trash2 } from 'lucide-react';
-import { Empty, FavButton, HeroScreen, Purpose, Sheet, toast } from '../../ui/kit';
+import { ChevronLeft } from 'lucide-react';
+import { HeroScreen } from '../../ui/kit';
 import { IMG } from '../../ui/assets';
 import { useCollection } from '../../core/storage/useCollection';
-import { uid } from '../../core/ids';
-import { youtubeId } from './youtube';
-import { CHANNEL_SUGGESTIONS, CURATED, VIDEO_CATEGORIES, videos } from './videosData';
+import { useActiveChild } from '../../core/children/children';
+import { ScreenTimeCard } from './ScreenTimeCard';
+import { AgeFilter, defaultAge } from './AgeFilter';
+import { VideoCard } from './VideoCard';
+import { VIDEOS, VIDEO_CATEGORIES, fitsAge, minutesText, watchLog } from './videosData';
 
 export function VideosHome() {
-  const mine = useCollection(videos);
-  const all = [...CURATED.map((v) => ({ ...v, updatedAt: '' })), ...mine];
-  const [cat, setCat] = useState(VIDEO_CATEGORIES[0].id);
-  const [add, setAdd] = useState(false);
-  const [url, setUrl] = useState('');
-  const [title, setTitle] = useState('');
-  const list = all.filter((v) => v.category === cat);
-  const save = () => {
-    const yt = youtubeId(url);
-    if (!yt) return toast('الرابط لازم يكون من يوتيوب');
-    videos.upsert({ id: uid('vid'), youtubeId: yt.id, vertical: yt.vertical, title: title.trim() || 'فيديو', category: cat });
-    setUrl(''); setTitle(''); setAdd(false); toast('اتضاف ✓');
-  };
+  const { child, age: childAge } = useActiveChild();
+  const [age, setAge] = useState<number | null>(defaultAge(childAge));
+  const [cat, setCat] = useState('');
+  const log = useCollection(watchLog).filter((w) => w.childId === child?.id);
+  const w = (id: string) => log.find((x) => x.videoId === id);
+  const list = VIDEOS.filter((v) => fitsAge(v, age));
+  const cats = VIDEO_CATEGORIES.filter((c) => !cat || c.id === cat);
   return (
-    <HeroScreen title="فيديوهات مختارة" sub="فيديوهات اتفرجتي عليها قبله… وبمؤقت" image={IMG.stories}>
-      <Purpose title="الشاشة بحدود" points={['محتوى مختار', 'مؤقت بيوقف الفيديو', 'بدون اقتراحات عشوائية']} />
-      <div className="notice info small">التطبيق ما يقدرش يقفل الموبايل كله — بس المؤقت بيوقف الفيديو ويطلع شاشة «الوقت خلص».</div>
-      <div className="chips" style={{ overflowX: 'auto', flexWrap: 'nowrap' }}>{VIDEO_CATEGORIES.map((c) => <button key={c.id} className="chip-btn" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.icon} {c.name}</button>)}</div>
-      {list.length ? (
-        <div className="grid c2">{list.map((v) => (
-          <div key={v.id} className="media-card">
-            <Link to={`/videos/play/${v.id}`} style={{ position: 'relative', display: 'block' }}>
-              <img src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover' }} />
-              <span className="glass-btn" style={{ position: 'absolute', inset: 0, margin: 'auto' }}><Play size={20} /></span>
-            </Link>
-            <div className="body"><div className="t">{v.title}</div>
-              <div className="row" style={{ justifyContent: 'space-between' }}><FavButton kind="video" id={v.id} />{!v.curated && <button className="icon-btn sm" aria-label="حذف" onClick={() => videos.remove(v.id)}><Trash2 size={16} /></button>}</div></div>
-          </div>
-        ))}</div>
-      ) : <Empty icon="🎬" text="لسه مفيش فيديوهات هنا — القائمة المختارة جاية، وتقدري تضيفي فيديو اتفرجتي عليه" />}
-      <button className="btn secondary block" onClick={() => setAdd(true)}><Plus size={18} /> أضيفي فيديو</button>
-      <section><h3 className="group-title">قنوات ممكن تدوري فيها</h3>
-        <div className="card flat list">{CHANNEL_SUGGESTIONS.filter((c) => c.category === cat).map((c) => (
-          <a key={c.name} className="list-row" href={`https://www.youtube.com/results?search_query=${encodeURIComponent(c.query)}`} target="_blank" rel="noopener noreferrer">
-            <span className="grow"><div className="t">{c.name}</div><div className="d">{c.note}</div></span><ExternalLink size={16} /></a>
-        ))}</div>
-        <p className="small muted" style={{ marginTop: 6 }}>اتفرجي على الفيديو الأول، وبعدين انسخي الرابط وأضيفيه هنا عشان يتفرج عليه من غير اقتراحات.</p>
-      </section>
-      <Sheet open={add} onClose={() => setAdd(false)} title="فيديو جديد">
-        <div className="stack">
-          <label className="field">رابط يوتيوب<input className="input" dir="ltr" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://youtube.com/..." /></label>
-          <label className="field">الاسم<input className="input" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-          <button className="btn primary block lg" onClick={save}>حفظ في «{VIDEO_CATEGORIES.find((c) => c.id === cat)?.name}»</button>
+    <HeroScreen title="فيديوهات مختارة" sub="فيديوهات بتعلّم… وبوقت محدد" image={IMG.videos} heroClass="hero-strong">
+      <ScreenTimeCard />
+      <AgeFilter age={age} onChange={setAge} />
+      <div className="small muted">{list.length} فيديو {age ? `مناسب لسن ${age}` : ''}</div>
+
+      <section>
+        <h3 className="group-title">الأقسام</h3>
+        <div className="v-cats">
+          {VIDEO_CATEGORIES.map((c) => {
+            const vs = list.filter((v) => v.category === c.id);
+            const seen = vs.filter((v) => w(v.id));
+            const secs = log.filter((x) => VIDEOS.find((v) => v.id === x.videoId)?.category === c.id).reduce((s, x) => s + x.seconds, 0);
+            return (
+              <Link key={c.id} to={`/videos/c/${c.id}${age ? `?age=${age}` : ''}`} className="v-cat">
+                <span className="ic" aria-hidden>{c.icon}</span><b>{c.name}</b>
+                <small>{vs.length} فيديو{secs ? ` • شاف ${minutesText(secs)}` : ''}</small>
+                <span className="v-cat-bar" aria-label={`شاف ${seen.length} من ${vs.length}`}><i style={{ width: `${vs.length ? (seen.length / vs.length) * 100 : 0}%` }} /></span>
+              </Link>
+            );
+          })}
         </div>
-      </Sheet>
+      </section>
+
+      <div className="chips" style={{ overflowX: 'auto', flexWrap: 'nowrap' }}>
+        <button className="chip-btn" aria-pressed={!cat} onClick={() => setCat('')}>كل الأقسام</button>
+        {VIDEO_CATEGORIES.map((c) => <button key={c.id} className="chip-btn" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.icon} {c.name}</button>)}
+      </div>
+      {cats.map((c) => {
+        const vs = list.filter((v) => v.category === c.id).sort((a, b) => a.order - b.order);
+        if (!vs.length) return null;
+        const show = cat ? vs : vs.slice(0, 4);
+        return (
+          <section key={c.id}>
+            <div className="section-head"><h3>{c.icon} {c.name}</h3>{!cat && vs.length > 4 && <Link className="link small" to={`/videos/c/${c.id}${age ? `?age=${age}` : ''}`}>الكل ({vs.length}) <ChevronLeft size={14} style={{ verticalAlign: 'middle' }} /></Link>}</div>
+            <div className="stack">{show.map((v) => <VideoCard key={v.id} v={v} w={w(v.id)} />)}</div>
+          </section>
+        );
+      })}
+      {!list.length && <div className="card">مفيش فيديوهات للسن ده — جربي «الكل».</div>}
     </HeroScreen>
   );
 }
