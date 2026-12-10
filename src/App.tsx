@@ -4,16 +4,13 @@ import { CalendarDays, Home as HomeIcon } from 'lucide-react';
 import { ToastHost } from './ui/kit';
 import { Home } from './modules/home/Home';
 import { CalendarPage } from './modules/calendar/CalendarPage';
-import { FaithPage } from './modules/islam/FaithPage';
-import { LearnHome } from './modules/learn/LearnHome';
-import { DoorPage } from './modules/learn/DoorPage';
-import { TopicPage } from './modules/learn/TopicPage';
-import { Player } from './modules/learn/Player';
+import { IslamicHome } from './modules/islamic/IslamicHome';
+import { IslamicLesson } from './modules/islamic/IslamicLesson';
+import { IslandsHub } from './modules/islands/IslandsHub';
 import { AkhlaqIsland } from './modules/islands/AkhlaqIsland';
 import { QuranIsland } from './modules/islands/QuranIsland';
 import { AdhkarIsland } from './modules/islands/AdhkarIsland';
 import { SurahPage } from './modules/islands/SurahPage';
-import { LessonPage } from './modules/islam/LessonPage';
 import { LessonPlayer } from './modules/islam/LessonPlayer';
 import { StoriesHome } from './modules/stories/StoriesHome';
 import { StoryReader } from './modules/stories/StoryReader';
@@ -28,6 +25,7 @@ import { VideosHome } from './modules/videos/VideosHome';
 import { KidPlayer } from './modules/videos/KidPlayer';
 import { CategoryPage as VideoCategoryPage } from './modules/videos/CategoryPage';
 import { ScreenTimeGuard } from './modules/videos/ScreenTimeGuard';
+import { MemoriesPage } from './modules/memories/MemoriesPage';
 import { ChildPage } from './modules/child/ChildPage';
 import { ChildrenPage } from './modules/child/ChildrenPage';
 
@@ -58,16 +56,13 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calendar" element={<CalendarPage />} />
-          <Route path="/faith" element={<FaithPage />} />
-          <Route path="/learn" element={<LearnHome />} />
-          <Route path="/learn/door/:id" element={<DoorPage />} />
-          <Route path="/learn/t/:id" element={<TopicPage />} />
-          <Route path="/learn/t/:id/play" element={<Player />} />
+          <Route path="/islamic" element={<IslamicHome />} />
+          <Route path="/islamic/:id" element={<IslamicLesson />} />
+          <Route path="/islands" element={<IslandsHub />} />
           <Route path="/islands/akhlaq" element={<AkhlaqIsland />} />
           <Route path="/islands/quran" element={<QuranIsland />} />
           <Route path="/islands/quran/:n" element={<SurahPage />} />
           <Route path="/islands/adhkar" element={<AdhkarIsland />} />
-          <Route path="/islam/lesson/:id" element={<LessonPage />} />
           <Route path="/lesson/:id" element={<LessonPlayer />} />
           <Route path="/stories" element={<StoriesHome />} />
           <Route path="/stories/:id" element={<StoryReader />} />
@@ -82,6 +77,7 @@ export function App() {
           <Route path="/videos" element={<VideosHome />} />
           <Route path="/videos/play/:id" element={<KidPlayer />} />
           <Route path="/videos/c/:id" element={<VideoCategoryPage />} />
+          <Route path="/memories" element={<MemoriesPage />} />
           <Route path="/child" element={<ChildPage />} />
           <Route path="/children" element={<ChildrenPage />} />
           <Route path="*" element={<Home />} />

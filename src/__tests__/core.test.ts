@@ -4,10 +4,10 @@ import { addDays, localDate, weekday } from '../core/ids';
 import { applyPlan, calendarEvents } from '../core/calendar/calendar';
 import { expandSchedules, type ScheduleItem } from '../core/calendar/schedules';
 import { buildIcs } from '../core/calendar/ics';
-import { FAITH_GROUPS } from '../modules/islam/faithData';
+import { LESSONS, UNITS, lessonOf } from '../modules/islamic/data';
+import { ADHKAR } from '../modules/islands/adhkarData';
 import { VIDEOS, VIDEO_CATEGORIES, fitsAge, addWatch, watchLog } from '../modules/videos/videosData';
-import { DOORS, TOPICS, SITUATIONS as LEARN_SITUATIONS, blocksFor, searchTopics, topicById } from '../modules/learn/data';
-import { AKHLAQ_LESSONS, ALL_LESSONS } from '../modules/islam/registry';
+import { AKHLAQ, AKHLAQ_LESSONS, ALL_LESSONS } from '../modules/islam/registry';
 import { SITUATIONS } from '../modules/situations/situationsData';
 import { occurrences, saveTradition } from '../modules/traditions/traditionsData';
 import { VACCINES, vaccineDate, bandFor } from '../modules/child/childData';
@@ -25,36 +25,22 @@ import { AREAS, BRANCHES } from '../modules/outings/outingsData';
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; };
 beforeEach(() => setStorageBackend(mem()));
 
-describe('نتعلم سوا content', () => {
-  it('pilot: 6 topics, one per door, all five presentation modes', () => {
-    expect(TOPICS).toHaveLength(6);
-    expect(new Set(TOPICS.map((t) => t.door))).toEqual(new Set(DOORS.map((d) => d.id)));
-    expect(new Set(TOPICS.map((t) => t.mode))).toEqual(new Set(['story', 'conversation', 'practice', 'explore', 'activity']));
+describe('التربية الإسلامية', () => {
+  it('12 units, 69 lessons, each with an existing image file', () => {
+    expect(UNITS).toHaveLength(12); expect(LESSONS).toHaveLength(69);
+    for (const l of LESSONS) expect(existsSync(`public/${l.image.replace('./', '')}`), l.id).toBe(true);
   });
-  it('every record has the fields the spec requires and valid links', () => {
-    for (const t of TOPICS) {
-      expect(t.topic_id && t.version && t.title_parent && t.title_child && t.summary, t.topic_id).toBeTruthy();
-      expect(t.discover.length).toBeGreaterThan(0);
-      expect(t.blocks.length).toBeGreaterThan(0);
-      expect(t.parent_guide.expected_questions.length).toBeGreaterThan(0);
-      expect(t.parent_guide.if_not_engaged && t.parent_guide.alert && t.parent_guide.opener).toBeTruthy();
-      for (const r of t.ending.related) expect(topicById(r), r).toBeTruthy();
-    }
-    for (const s of LEARN_SITUATIONS) { for (const id of s.topics) expect(topicById(id), id).toBeTruthy(); if (s.also) expect(SITUATIONS.some((x) => `/situations/${x.id}` === s.also), s.also).toBe(true); }
-  });
-  it('no verse/hadith text before verification; nothing scored', () => {
-    for (const t of TOPICS) {
-      for (const e of t.evidence) if (e.status !== 'verified') expect(e.text).toBeNull();
-      const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
-      for (const str of strings(t.blocks)) expect(str).not.toMatch(/[﴿﴾{}]|قال رسول الله|قال تعالى/);
-      expect(JSON.stringify([t.blocks, t.ending])).not.toMatch(/نقاط|درجة|درجات|\d\/\d|ترتيبك|كسبت/);
+  it('every Akhlaq / story / dhikr button points at something that exists', () => {
+    for (const l of LESSONS) {
+      for (const t of l.island ?? []) expect(AKHLAQ[t], `${l.id} ${t}`).toBeTruthy();
+      for (const s of l.stories ?? []) expect(STORIES.some((x) => `story-${x.id}` === s.id || x.id === s.id), `${l.id} ${s.id}`).toBe(true);
+      for (const a of l.adhkar ?? []) expect(ADHKAR.some((d) => d.id === a), `${l.id} ${a}`).toBe(true);
     }
   });
-  it('level adapts blocks without hiding the topic; search understands situations', () => {
-    const ikhlas = topicById('surah-ikhlas-meaning')!;
-    expect(blocksFor(ikhlas, '4-5').length).toBeLessThan(blocksFor(ikhlas, '9-10').length);
-    expect(searchTopics('ابني بيكدب')[0].topic_id).toBe('when-we-make-mistakes');
-    expect(searchTopics('الوضوء')[0].topic_id).toBe('wudu-step-by-step');
+  it('verses are the hand-verified strings', () => {
+    expect(JSON.stringify(lessonOf('3.2'))).toContain('قُلْ هُوَ اللَّهُ أَحَدٌ');
+    expect(JSON.stringify(lessonOf('10.2'))).toContain('لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ');
+    expect(JSON.stringify(lessonOf('12.10'))).toContain('رَبِّ زِدْنِي عِلْمًا');
   });
 });
 
@@ -74,15 +60,6 @@ describe('videos from the sheet', () => {
   it('watch log adds seconds and marks done near the end', () => {
     addWatch('k', 'abc', 100, 300, 100); addWatch('k', 'abc', 180, 300, 280);
     const w = watchLog.get('k:abc')!; expect(w.seconds).toBe(280); expect(w.done).toBe(true);
-  });
-});
-
-describe('faith section', () => {
-  it('every lesson in «أعرف ربي وديني» exists, none twice', () => {
-    const ids = FAITH_GROUPS.flatMap((g) => g.ids);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(ALL_LESSONS.some((l) => l.id === id), id).toBe(true);
-    expect(ids.length).toBe(27);
   });
 });
 

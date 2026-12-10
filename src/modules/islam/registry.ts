@@ -5,13 +5,10 @@
  * Religious text: only the single verse supplied by the product owner (النساء 58) is shown;
  * all other evidence is a reference + plain explanation until reviewed.
  */
-import lessonsJson from '../../content/lessons.json';
 import akhlaqJson from '../../content/akhlaq.json';
-import { FOUNDATION_LESSONS } from './foundations';
 import type { AkhlaqSpec, Lesson } from './types';
 
 export const AKHLAQ = akhlaqJson as unknown as Record<string, AkhlaqSpec>;
-const SESSION_LESSONS: Lesson[] = [...Object.values(lessonsJson as unknown as Record<string, Lesson>), ...FOUNDATION_LESSONS];
 
 export interface IslandPlace {
   id: string; name: string; subtitle: string;
@@ -65,5 +62,5 @@ function fromSpec(title: string, placeId: string): Lesson {
 }
 
 export const AKHLAQ_LESSONS: Lesson[] = PLACES.flatMap((p) => p.groups.flatMap((g) => g.lessons.filter((t) => AKHLAQ[t]).map((t) => fromSpec(t, p.id))));
-export const ALL_LESSONS: Lesson[] = [...SESSION_LESSONS, ...AKHLAQ_LESSONS];
+export const ALL_LESSONS: Lesson[] = AKHLAQ_LESSONS;
 export const lessonById = (id: string) => ALL_LESSONS.find((l) => l.id === id);

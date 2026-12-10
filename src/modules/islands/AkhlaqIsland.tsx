@@ -18,7 +18,7 @@ export function AkhlaqIsland() {
   const next = PLACES.flatMap((p) => p.groups.flatMap((g) => g.lessons)).map(akhlaqId).find((id) => !done.has(id));
   const open = (id: string) => nav(`/lesson/${encodeURIComponent(id)}`);
   return (
-    <Screen bg={IMG.island} title="جزيرة الأخلاق" sub="في البيت والمسجد والمدرسة ومع الناس" back="/" actions={<HelpButton onClick={() => setHelp(true)} />}>
+    <Screen bg={IMG.island} title="جزيرة الأخلاق" sub="في البيت والمسجد والمدرسة ومع الناس" back="/islands" actions={<HelpButton onClick={() => setHelp(true)} />}>
       <HowItWorks id="akhlaq" title="إزاي تستخدميها مع طفلك؟" open={help} onClose={() => setHelp(false)} steps={['اقعدي جنبه وامسكوا الموبايل سوا، واضغطي على مكان في الجزيرة.', 'كل درس: فيديو 30 ثانية، ثم «تعمل إيه؟»، ثم الدليل، ثم «هكذا أكون».', 'زرار 🔊 بيقرأ له، وبعد كل درس تتفتح زهرة 🌸']} />
       <div className="map-wrap" role="group" aria-label="خريطة جزيرة الأخلاق">
         <img src={IMG.island} alt="" width={1422} height={600} />

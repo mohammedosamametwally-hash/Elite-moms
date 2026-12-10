@@ -3,34 +3,29 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, Trash2 } from 'lucide-react';
 import { Empty, Screen, Seg, Sheet, toast } from '../../ui/kit';
 import { ChildSwitcher } from '../../ui/ChildSwitcher';
-import { AddPhotoButton, PhotoThumb } from '../../ui/photos';
 import { useCollection } from '../../core/storage/useCollection';
 import { useActiveChild, type Child } from '../../core/children/children';
 import { ageInMonths, ageText } from '../../core/children/age';
-import { album, MAX_PHOTOS_PER_CHILD, photosOfChild } from '../../core/media/album';
 import { schedules, KIND_META, type ScheduleKind } from '../../core/calendar/schedules';
 import { DAY_NAMES, formatArabicDate, localDate, uid } from '../../core/ids';
-import { lessonProgress } from '../islam/progress';
-import { surahProgress } from '../islands/quranData';
-import { agreements } from '../rewards/rewardsData';
-import { bandFor, growth, MEMORY_MILESTONES, VACCINES, vaccineDate, vaccinesDone } from './childData';
+import { Stats } from './Stats';
+import { Vitamins } from './Vitamins';
+import { bandFor, growth, VACCINES, vaccineDate, vaccinesDone } from './childData';
 
-type Tab = 'growth' | 'health' | 'schedule' | 'memories' | 'journey';
+type Tab = 'growth' | 'schedule' | 'stats';
 
 export function ChildPage() {
   const { child, age } = useActiveChild();
   const [params, setParams] = useSearchParams();
-  const tab = (['growth', 'health', 'schedule', 'memories', 'journey'].includes(params.get('tab') ?? '') ? params.get('tab') : 'growth') as Tab;
+  const tab = (['growth', 'schedule', 'stats'].includes(params.get('tab') ?? '') ? params.get('tab') : 'growth') as Tab;
   const setTab = (t: Tab) => setParams({ tab: t }, { replace: true });
   if (!child) return <Screen title="ملف طفلي" back="/"><Empty icon="👶" text="أضيفي طفلك الأول"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty></Screen>;
   return (
     <Screen title={child.name} sub={ageText(age)} back="/" actions={<ChildSwitcher />}>
-      <Seg value={tab} onChange={setTab} options={[{ id: 'growth', label: 'النمو' }, { id: 'health', label: 'الصحة' }, { id: 'schedule', label: 'جدوله' }, { id: 'memories', label: 'ذكريات' }, { id: 'journey', label: 'رحلته' }]} />
-      {tab === 'growth' && <Growth child={child} />}
-      {tab === 'health' && <Health child={child} />}
+      <Seg value={tab} onChange={setTab} options={[{ id: 'growth', label: 'النمو والصحة' }, { id: 'schedule', label: 'جدوله' }, { id: 'stats', label: 'إحصائياته' }]} />
+      {tab === 'growth' && <><Growth child={child} /><h3 className="group-title">💉 التطعيمات</h3><Health child={child} /><Vitamins child={child} /></>}
       {tab === 'schedule' && <Schedule child={child} />}
-      {tab === 'memories' && <Memories child={child} />}
-      {tab === 'journey' && <Journey child={child} />}
+      {tab === 'stats' && <Stats child={child} />}
     </Screen>
   );
 }
@@ -49,11 +44,14 @@ function Growth({ child }: { child: Child }) {
   const last = list[0];
   return (
     <>
-      <div className="facts">
-        <div className="fact"><small>الوزن</small><b>{last?.weightKg ? `${last.weightKg} كجم` : '—'}</b></div>
-        <div className="fact"><small>الطول</small><b>{last?.heightCm ? `${last.heightCm} سم` : '—'}</b></div>
-        <div className="fact"><small>آخر قياس</small><b>{last ? formatArabicDate(last.date, { day: 'numeric', month: 'short' }) : '—'}</b></div>
-      </div>
+      <section className="card growth-hero">
+        <div className="grid c2">
+          <div className="gh-cell"><span className="gh-ic">⚖️</span><small>الوزن</small><b>{last?.weightKg ? `${last.weightKg} كجم` : '—'}</b></div>
+          <div className="gh-cell"><span className="gh-ic">📏</span><small>الطول</small><b>{last?.heightCm ? `${last.heightCm} سم` : '—'}</b></div>
+        </div>
+        <div className="small muted center" style={{ marginTop: 8 }}>{last ? `آخر قياس ${formatArabicDate(last.date, { day: 'numeric', month: 'long' })}` : 'سجلي أول قياس'}</div>
+      </section>
+      <div className="notice info small">الوزن والطول مؤشر على صحة طفلك العامة — مش حكم عليه، وكل طفل ليه إيقاعه. أي قلق اسألي دكتور الأطفال.</div>
       <button className="btn secondary block" onClick={() => setOpen(true)}><Plus size={18} /> قياس جديد</button>
       {list.length > 0 && <div className="card flat list">{list.map((g) => <div key={g.id} className="list-row"><span className="grow"><div className="t">{formatArabicDate(g.date)}</div><div className="d">{g.weightKg ? `${g.weightKg} كجم` : ''} {g.heightCm ? `• ${g.heightCm} سم` : ''}</div></span><button className="icon-btn sm" aria-label="حذف" onClick={() => growth.remove(g.id)}><Trash2 size={16} /></button></div>)}</div>}
       {band ? (
@@ -63,6 +61,8 @@ function Growth({ child }: { child: Child }) {
           <section className="card" style={{ borderColor: 'var(--warning)' }}><div className="card-title">🩺 كلمي الدكتور لو</div><ul className="ticks" style={{ marginTop: 8 }}>{band.redFlags.map((s) => <li key={s}>{s}</li>)}</ul></section>
         </>
       ) : <div className="notice">أضيفي تاريخ الميلاد عشان نوريكي مراحل النمو.</div>}
+      <section className="card"><div className="card-title">📋 الأوزان والأطوال التقريبية حسب العمر</div>
+        <p className="small muted" style={{ marginTop: 6 }}>⏳ الجدول بانتظار البيانات الرسمية المعتمدة — هيظهر هنا فور إضافتها. لحد وقتها قارني بمنحنى النمو في كارت الطفل عند دكتور الأطفال.</p></section>
       <div className="notice review small">معلومات عامة تحت مراجعة طبيب أطفال — مش تشخيص.</div>
       <Sheet open={open} onClose={() => setOpen(false)} title="قياس جديد">
         <div className="stack">
@@ -137,50 +137,6 @@ function Schedule({ child }: { child: Child }) {
           <button className="btn primary block lg" onClick={save}>حفظ</button>
         </div>
       </Sheet>
-    </>
-  );
-}
-
-function Memories({ child }: { child: Child }) {
-  const photos = photosOfChild(useCollection(album), child.id).sort((a, b) => a.date.localeCompare(b.date));
-  const years = [...new Set(photos.map((p) => p.date.slice(0, 4)))];
-  const has = new Set(photos.filter((p) => p.kind === 'milestone').map((p) => p.refId));
-  return (
-    <>
-      <div className="small muted">{photos.length} من {MAX_PHOTOS_PER_CHILD} صورة</div>
-      <section className="card flat list">
-        {MEMORY_MILESTONES.filter((m) => !has.has(m.id)).map((m) => (
-          <div key={m.id} className="list-row"><span className="tile-icon">{m.icon}</span><span className="grow"><div className="t">{m.title}</div></span>
-            <AddPhotoButton className="btn soft sm" childIds={[child.id]} kind="milestone" refId={m.id} title={m.title} label="صورة" /></div>
-        ))}
-      </section>
-      {years.length ? years.map((y) => (
-        <section key={y} className="timeline">
-          <div className="tl-year">{y}</div>
-          <div className="photo-grid">{photos.filter((p) => p.date.startsWith(y)).map((p) => (
-            <div key={p.id}><PhotoThumb photoId={p.photoId} alt={p.title} /><div className="small center" style={{ fontWeight: 700 }}>{p.title}</div>
-              <button className="btn ghost sm block" onClick={() => { if (confirm('نحذف الصورة؟')) album.remove(p.id); }}>حذف</button></div>
-          ))}</div>
-        </section>
-      )) : <Empty icon="📸" text="ذكرياته هتتجمع هنا سنة ورا سنة" />}
-    </>
-  );
-}
-
-function Journey({ child }: { child: Child }) {
-  const lessons = useCollection(lessonProgress).filter((l) => l.childId === child.id);
-  const surahs = useCollection(surahProgress).filter((s) => s.childId === child.id && s.status === 'memorized');
-  const won = useCollection(agreements).filter((a) => a.childId === child.id && a.status !== 'active');
-  const stars = lessons.reduce((n, l) => n + l.stars, 0);
-  return (
-    <>
-      <div className="facts">
-        <div className="fact"><small>نجوم الدروس</small><b>⭐ {stars}</b></div>
-        <div className="fact"><small>دروس خلّصها</small><b>{lessons.length}</b></div>
-        <div className="fact"><small>سور حفظها</small><b>{surahs.length}</b></div>
-        <div className="fact"><small>مكافآت كسبها</small><b>{won.length}</b></div>
-      </div>
-      <div className="chips"><Link className="chip-btn" to="/islands/akhlaq">جزيرة الأخلاق</Link><Link className="chip-btn" to="/islands/quran">جزيرة القرآن</Link><Link className="chip-btn" to="/rewards">المكافآت</Link></div>
     </>
   );
 }

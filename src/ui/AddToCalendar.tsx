@@ -26,7 +26,7 @@ export function AddToCalendar(props: { open: boolean; onClose: () => void; group
           <label className="field">التاريخ<input className="input" type="date" min={localDate()} value={date} onChange={(e) => setDate(e.target.value)} /></label>
           <label className="field">الوقت<input className="input" type="time" value={time} onChange={(e) => setTime(e.target.value)} /></label>
         </div>
-        {kids.length > 1 && <div className="chips">{kids.map((k) => <button key={k.id} className="chip-btn" aria-pressed={sel.includes(k.id)} onClick={() => setSel((s) => (s.includes(k.id) ? s.filter((x) => x !== k.id) : [...s, k.id]))}>{k.avatar} {k.name}</button>)}</div>}
+        {kids.length > 1 && <div className="chips"><button className="chip-btn" aria-pressed={sel.length === kids.length} onClick={() => setSel(sel.length === kids.length ? [] : kids.map((k) => k.id))}>👨‍👩‍👧 كل الأطفال</button>{kids.map((k) => <button key={k.id} className="chip-btn" aria-pressed={sel.includes(k.id)} onClick={() => setSel((s) => (s.includes(k.id) ? s.filter((x) => x !== k.id) : [...s, k.id]))}>{k.avatar} {k.name}</button>)}</div>}
         <button className="btn primary block lg" onClick={save}><CalendarPlus size={18} /> حفظ</button>
       </div>
     </Sheet>

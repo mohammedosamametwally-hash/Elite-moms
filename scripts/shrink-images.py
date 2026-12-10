@@ -3,7 +3,7 @@ Usage: python3 scripts/shrink-images.py <dist> <out>"""
 import os, sys
 from PIL import Image
 src, out = sys.argv[1], sys.argv[2]
-for folder, side, q in (('stories', 600, 55), ('places', 420, 55)):
+for folder, side, q in (('stories', 600, 55), ('places', 420, 55), ('lessons', 1000, 74)):
     for root, _, files in os.walk(os.path.join(src, folder)):
         for f in files:
             if not f.endswith('.webp'): continue

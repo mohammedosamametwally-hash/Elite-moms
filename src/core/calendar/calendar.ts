@@ -6,7 +6,7 @@
 import { Collection, type Entity } from '../storage/collection';
 import { localDate, uid } from '../ids';
 
-export type CalGroup = 'program' | 'story' | 'island' | 'activity' | 'outing' | 'tradition' | 'quran' | 'manual';
+export type CalGroup = 'program' | 'story' | 'island' | 'activity' | 'outing' | 'tradition' | 'quran' | 'islamic' | 'manual';
 export const GROUP_META: Record<CalGroup, { icon: string; color: string; label: string }> = {
   program: { icon: '📖', color: '#5b8a78', label: 'البرنامج' },
   story: { icon: '🌙', color: '#7a5f86', label: 'قصة' },
@@ -15,6 +15,7 @@ export const GROUP_META: Record<CalGroup, { icon: string; color: string; label: 
   outing: { icon: '📍', color: '#8e6d67', label: 'خروجة' },
   tradition: { icon: '🏡', color: '#c06a7a', label: 'عادة عيلتنا' },
   quran: { icon: '📗', color: '#3f8f6e', label: 'القرآن' },
+  islamic: { icon: '🕌', color: '#3f8f6e', label: 'التربية الإسلامية' },
   manual: { icon: '📌', color: '#b76e6b', label: 'موعد' },
 };
 

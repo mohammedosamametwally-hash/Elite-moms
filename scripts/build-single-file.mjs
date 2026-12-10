@@ -17,7 +17,7 @@ html = html.replace(/<script type="module" crossorigin src="\.?\/?(assets\/[^"]+
 });
 html = html.replace(/<link rel="manifest"[^>]*>/, '');
 // Files referenced by runtime-built paths (stories) go into a lookup the app reads via asset().
-const runtime = ['stories', 'places'].filter((d) => existsSync(join(dist, d))).flatMap((d) => walk(join(dist, d))).map((f) => f.slice(dist.length + 1).replace(/\\/g, '/'));
+const runtime = ['stories', 'places', 'lessons'].filter((d) => existsSync(join(dist, d))).flatMap((d) => walk(join(dist, d))).map((f) => f.slice(dist.length + 1).replace(/\\/g, '/'));
 // Embed smaller copies of story/place images (PWA keeps full size); falls back to originals without Python/Pillow.
 const small = 'dist-small';
 let smallOk = false;
