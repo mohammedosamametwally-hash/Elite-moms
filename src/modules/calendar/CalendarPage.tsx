@@ -44,7 +44,7 @@ export function CalendarPage() {
   const exportIcs = () => {
     const from = today;
     downloadIcs(buildIcs(events.filter((e) => e.date >= from && e.status === 'planned'), items, (id) => kids.find((k) => k.id === id)?.name ?? ''));
-    toast('اتحمّل الملف — افتحيه عشان يدخل تقويم الموبايل');
+    toast('اتحمّل الملف — افتحيه عشان يدخل تقويم الموبايل بتنبيهات');
   };
   const save = () => {
     if (!f.title.trim()) return toast('اكتبي الموعد');
@@ -53,7 +53,7 @@ export function CalendarPage() {
   };
   const [y, m] = month.split('-').map(Number);
   return (
-    <Screen title="التقويم" sub="كل اللي جاي في مكان واحد" actions={<button className="icon-btn" aria-label="تصدير لتقويم الموبايل" onClick={exportIcs}><Download size={20} /></button>}>
+    <Screen title="التقويم" sub="كل اللي جاي في مكان واحد" actions={<button className="btn soft sm" onClick={exportIcs}><Download size={16} /> حفظ في تقويم الموبايل</button>}>
       {kids.length > 1 && <div className="chips"><button className="chip-btn" aria-pressed={!kid} onClick={() => setKid('')}>الكل</button>{kids.map((k) => <button key={k.id} className="chip-btn" aria-pressed={kid === k.id} onClick={() => setKid(k.id)}>{k.avatar} {k.name}</button>)}</div>}
       <section className="card">
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>

@@ -13,7 +13,7 @@ export function IslamicHome() {
   const pct = Math.round((done.size / LESSONS.length) * 100);
   const next = LESSONS.find((l) => !done.has(l.id));
   return (
-    <HeroScreen title="التربية الإسلامية" sub="رحلتي مع ماما عشان اعرف ربي و ديني" image={IMG.islamic} back="/" actions={<ChildSwitcher />}>
+    <HeroScreen title="التربية الإسلامية" sub="رحلتي مع ماما عشان اعرف ربي و ديني" image={IMG.islamic} back="/" heroClass="islamic-hero" actions={<ChildSwitcher />}>
       <section className="card" aria-label="التقدم">
         <div className="row"><b className="grow">{child ? `رحلة ${child.name}` : 'الرحلة'}</b><span className="small muted">{done.size} من {LESSONS.length} درس</span></div>
         <div className="progress" style={{ marginTop: 10 }} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></div>

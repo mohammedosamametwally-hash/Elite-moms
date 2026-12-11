@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { Empty, Screen, Sheet, toast } from '../../ui/kit';
 import { ChildSwitcher } from '../../ui/ChildSwitcher';
@@ -22,7 +23,7 @@ export function MemoriesPage() {
   const startEdit = (p: AlbumPhoto) => { setEdit(p); setName(p.title); };
   const saveEdit = () => { if (!edit) return; if (!name.trim()) return toast('اكتبي اسم للذكرى'); album.patch(edit.id, { title: name.trim() }); setEdit(null); };
   const has = new Set(photos.filter((p) => p.kind === 'milestone').map((p) => p.refId));
-  if (!child) return <Screen title="ذكرياتنا" back="/"><Empty icon="📸" text="أضيفي طفلك الأول الأول" /></Screen>;
+  if (!child) return <Screen title="ذكرياتنا" back="/"><Empty icon="📸" text="أضيفي طفلك الأول عشان تبدئي تحفظي ذكرياته"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty></Screen>;
   return (
     <Screen title="ذكرياتنا" sub={`${child.name} • ${photos.length} من ${MAX_PHOTOS_PER_CHILD} صورة`} back="/" actions={<ChildSwitcher />}>
       <button className="btn primary block lg" onClick={() => setAdding(true)}><Plus size={18} /> ذكرى جديدة</button>

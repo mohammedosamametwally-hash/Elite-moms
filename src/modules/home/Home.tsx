@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, LifeBuoy, Moon, Plus, Sun } from 'lucide-react';
 import { useMode } from '../../ui/theme';
 import { IMG } from '../../ui/assets';
-import { setActiveChild, useChildren } from '../../core/children/children';
+import { setActiveChild, useActiveChild, useChildren } from '../../core/children/children';
+import { useCollection } from '../../core/storage/useCollection';
+import { calendarEvents } from '../../core/calendar/calendar';
+import { LESSONS, islamicDone, lessonOf } from '../islamic/data';
 import { formatArabicDate, localDate } from '../../core/ids';
 import { SITUATIONS } from '../situations/situationsData';
 
@@ -27,6 +30,11 @@ export function Home() {
   const [mode, toggle] = useMode();
   const kids = useChildren();
   const today = localDate();
+  const { child } = useActiveChild();
+  const doneIds = new Set(useCollection(islamicDone).filter((d) => d.childId === child?.id).map((d) => d.lessonId));
+  const events = useCollection(calendarEvents);
+  const planned = events.find((e) => e.date === today && e.status === 'planned' && e.link?.startsWith('/islamic/') && (!e.childIds.length || e.childIds.includes(child?.id ?? '')));
+  const todays = (planned && lessonOf(planned.link!.replace('/islamic/', ''))) || LESSONS.find((l) => !doneIds.has(l.id));
   return (
     <div>
       <div className="bg-photo" style={{ backgroundImage: `url(${IMG.islamic})` }} aria-hidden />
@@ -37,6 +45,20 @@ export function Home() {
           <button className="icon-btn" aria-label="الوضع الليلي" onClick={toggle}>{mode === 'dark' ? <Sun size={20} /> : <Moon size={20} />}</button>
         </header>
         <div className="home-hello"><div className="date">{formatArabicDate(today)}</div><h1>أنا وطفلي</h1><p>وقت أقل… أثر أكبر 🌸</p></div>
+
+        {!child ? (
+          <Link to="/children" className="program-card start-card">
+            <span className="small" style={{ opacity: .95 }}>ابدئي هنا</span>
+            <span className="big">أضيفي طفلك</span>
+            <span className="small">اسمه وتاريخ ميلاده، وبعدها نقترح عليكي أول درس <ChevronLeft size={14} style={{ verticalAlign: 'middle' }} /></span>
+          </Link>
+        ) : todays ? (
+          <Link to={`/islamic/${todays.id}`} className="program-card start-card">
+            <span className="small" style={{ opacity: .95 }}>خطوتك الجاية</span>
+            <span className="big">{todays.title}</span>
+            <span className="small">درس {todays.id} من التربية الإسلامية <ChevronLeft size={14} style={{ verticalAlign: 'middle' }} /></span>
+          </Link>
+        ) : null}
 
         <section>
           <div className="section-head"><h3>أطفالي</h3><Link to="/children" className="link small">تعديل</Link></div>
