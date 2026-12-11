@@ -11,7 +11,7 @@ export function Screen(props: { title: string; sub?: string; back?: string | boo
   const nav = useNavigate();
   useEffect(() => { document.title = `${props.title} — Elite Moms`; }, [props.title]);
   return (
-    <div>
+    <div className={props.bg ? 'glass-dark' : undefined}>
       {props.bg && <div className="bg-photo" style={{ backgroundImage: `url(${props.bg})` }} aria-hidden />}
       <header className="topbar">
         <div className="topbar-in">
@@ -32,7 +32,7 @@ export function HeroScreen(props: { title: string; sub?: string; image?: string;
   useEffect(() => { document.title = `${props.title} — Elite Moms`; }, [props.title]);
   const bg = { backgroundImage: props.image ? `url(${props.image})` : 'linear-gradient(160deg,#cf918d,#e7c1b6 55%,#f8e9e4)' };
   return (
-    <div>
+    <div className={props.image ? 'glass-dark' : undefined}>
       {props.image && <div className="bg-photo" style={bg} aria-hidden />}
       <header className={`hero ${props.heroClass ?? ''}`} style={bg}>
         <div className="hero-bar">

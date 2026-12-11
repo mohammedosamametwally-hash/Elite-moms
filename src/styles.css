@@ -537,3 +537,36 @@ body { background: var(--cream); background-attachment: scroll; }
 .tabbar { background: rgba(255, 255, 255, .96); }
 .tabbar a.active { color: var(--rose-ink); }
 .empty .tile-icon.lg { background: rgba(255, 255, 255, .75); color: var(--rose-ink); }
+
+/* ---- dark glass: section pages over their photo (like ME, money, relationship) ---- */
+.glass-dark {
+  --ink: #fff; --ink-2: rgba(255, 255, 255, .86); --surface: rgba(255, 255, 255, .14); --surface-2: rgba(255, 255, 255, .1);
+  --line: rgba(255, 255, 255, .28); --soft: rgba(255, 255, 255, .18); --primary-light: rgba(255, 255, 255, .5);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 26px rgba(20, 8, 8, .2); --glass-blur: blur(16px) saturate(140%);
+  color: var(--ink); min-height: 100vh;
+}
+.glass-dark .bg-photo { filter: blur(26px) saturate(1.15) brightness(.9); }
+.glass-dark .bg-photo::after { background: linear-gradient(180deg, rgba(70, 40, 38, .38), rgba(45, 24, 22, .7)); }
+.glass-dark :is(.card, .h-row, .media-card, .tile, .search, .step-item, .lesson-tile, .choice, .chip-btn, .how) { background: var(--surface); border-color: var(--line); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.glass-dark .card.flat .list-row { border-bottom-color: rgba(255, 255, 255, .16); }
+.glass-dark :is(.tile-icon, .lesson-tile .ic) { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .3); color: #ffe0a6; }
+.glass-dark :is(.link, .group-title, .btn.ghost, .btn.secondary) { color: #ffd9c9; }
+.glass-dark .btn.secondary { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .5); }
+.glass-dark .btn.soft { background: rgba(255, 255, 255, .2); color: #fff; }
+.glass-dark .btn.primary { background: rgba(255, 255, 255, .95); color: #9a5450; box-shadow: 0 8px 22px rgba(30, 10, 10, .25); }
+.glass-dark .chip-btn[aria-pressed='true'], .glass-dark .seg button[aria-selected='true'] { background: rgba(255, 255, 255, .95); color: #9a5450; border-color: transparent; }
+.glass-dark .seg { background: rgba(255, 255, 255, .14); }
+.glass-dark .seg button { color: rgba(255, 255, 255, .86); }
+.glass-dark .tag { background: rgba(255, 255, 255, .18); color: #fff; }
+.glass-dark .tag.rose { background: rgba(255, 255, 255, .22); color: #fff; }
+.glass-dark .search input { color: #fff; } .glass-dark .search input::placeholder { color: rgba(255, 255, 255, .7); }
+.glass-dark .input { background: rgba(255, 255, 255, .94); color: #3c2f2e; }
+.glass-dark .notice.info { background: rgba(255, 255, 255, .16); }
+.glass-dark .progress { background: rgba(255, 255, 255, .22); } .glass-dark .progress > i { background: linear-gradient(90deg, #fff, #ffe0a6); }
+.glass-dark .step-item .num { border-color: rgba(255, 255, 255, .5); color: #fff; }
+.glass-dark .step-item.current { border-color: rgba(255, 255, 255, .85); box-shadow: 0 0 0 3px rgba(255, 255, 255, .18); }
+.glass-dark .how li::before { background: rgba(255, 255, 255, .9); color: #9a5450; }
+.glass-dark .topbar { background: rgba(45, 24, 22, .35); }
+.glass-dark .empty { color: rgba(255, 255, 255, .86); }
+.glass-dark .empty .tile-icon.lg { background: rgba(255, 255, 255, .18); color: #fff; }
+.glass-dark .cal-d.today span { color: #ffe0a6; }
