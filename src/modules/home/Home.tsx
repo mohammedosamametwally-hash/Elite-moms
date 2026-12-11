@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronLeft, LifeBuoy, Moon, Plus, Sun } from 'lucide-react';
-import { useMode } from '../../ui/theme';
+import { BookOpen, CalendarCheck, Camera, ChartColumn, ChevronLeft, Clapperboard, LifeBuoy, MapPin, MoonStar, Palette, Plus, Ruler, Star, TreePalm, Users, type LucideIcon } from 'lucide-react';
 import { IMG } from '../../ui/assets';
 import { setActiveChild, useActiveChild, useChildren } from '../../core/children/children';
 import { useCollection } from '../../core/storage/useCollection';
@@ -9,25 +8,33 @@ import { LESSONS, islamicDone, lessonOf } from '../islamic/data';
 import { formatArabicDate, localDate } from '../../core/ids';
 import { SITUATIONS } from '../situations/situationsData';
 
-interface Feat { to: string; icon: string; title: string; sub: string; tone: string }
-/** Every section stands on its own — we decide later which ones to merge. */
-const SECTIONS: Feat[] = [
-  { to: '/stories', icon: '🌙', title: 'قصص قبل النوم', sub: 'كل حكاية قيمة', tone: 'plum' },
-  { to: '/activities', icon: '🎨', title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'pink' },
-  { to: '/outings', icon: '📍', title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'brown' },
-  { to: '/traditions', icon: '🏡', title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'rose' },
-  { to: '/islamic', icon: '🕌', title: 'التربية الإسلامية', sub: 'رحلتي مع ماما عشان اعرف ربي و ديني', tone: 'green' },
-  { to: '/islands', icon: '🏝️', title: 'جزيرة الأخلاق', sub: 'جزيرة القرآن • جزيرة الأذكار', tone: 'blue' },
-  { to: '/rewards', icon: '⭐', title: 'لوحة المكافآت', sub: 'اتفاق ونجوم', tone: 'white' },
-  { to: '/videos', icon: '🎬', title: 'الفيديوهات', sub: 'مختارة وبمؤقت', tone: 'white' },
-  { to: '/child?tab=growth', icon: '📏', title: 'نمو طفلي', sub: 'قياسات وتطعيمات وفيتامينات', tone: 'white' },
-  { to: '/child?tab=schedule', icon: '🗓️', title: 'جدول طفلي', sub: 'تمارين ودروس ومواعيد', tone: 'white' },
-  { to: '/memories', icon: '📸', title: 'ذكرياتنا', sub: 'صور سنة ورا سنة', tone: 'white' },
-  { to: '/child?tab=stats', icon: '📊', title: 'إحصائيات طفلي', sub: 'وضعه في كل قسم', tone: 'white' },
+interface Feat { to: string; Icon: LucideIcon; title: string; sub: string; tone: string }
+interface Group { label: string; items: Feat[] }
+/** Grouped by what the mom is trying to do (see DESIGN.md). One card style; the tone only colors the icon tile. */
+const GROUPS: Group[] = [
+  { label: 'وقتنا سوا', items: [
+    { to: '/stories', Icon: BookOpen, title: 'قصص قبل النوم', sub: 'كل حكاية قيمة', tone: 'plum' },
+    { to: '/activities', Icon: Palette, title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'rose' },
+    { to: '/outings', Icon: MapPin, title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'amber' },
+    { to: '/traditions', Icon: Users, title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'sage' },
+  ] },
+  { label: 'ديني وأخلاقي', items: [
+    { to: '/islamic', Icon: MoonStar, title: 'التربية الإسلامية', sub: 'أعرف ربي وديني مع ماما', tone: 'sage' },
+    { to: '/islands', Icon: TreePalm, title: 'الجزر', sub: 'الأخلاق • القرآن • الأذكار', tone: 'blue' },
+  ] },
+  { label: 'أدواتي', items: [
+    { to: '/rewards', Icon: Star, title: 'لوحة المكافآت', sub: 'اتفاق ونجوم', tone: 'amber' },
+    { to: '/videos', Icon: Clapperboard, title: 'الفيديوهات', sub: 'مختارة وبمؤقت', tone: 'plum' },
+  ] },
+  { label: 'طفلي', items: [
+    { to: '/child?tab=growth', Icon: Ruler, title: 'نمو طفلي', sub: 'قياسات وتطعيمات وفيتامينات', tone: 'sage' },
+    { to: '/child?tab=schedule', Icon: CalendarCheck, title: 'جدول طفلي', sub: 'تمارين ودروس ومواعيد', tone: 'blue' },
+    { to: '/memories', Icon: Camera, title: 'ذكرياتنا', sub: 'صور سنة ورا سنة', tone: 'rose' },
+    { to: '/child?tab=stats', Icon: ChartColumn, title: 'إحصائيات طفلي', sub: 'وضعه في كل قسم', tone: 'plum' },
+  ] },
 ];
 
 export function Home() {
-  const [mode, toggle] = useMode();
   const kids = useChildren();
   const today = localDate();
   const { child } = useActiveChild();
@@ -37,17 +44,14 @@ export function Home() {
   const todays = (planned && lessonOf(planned.link!.replace('/islamic/', ''))) || LESSONS.find((l) => !doneIds.has(l.id));
   return (
     <div>
-      <div className="bg-photo" style={{ backgroundImage: `url(${IMG.islamic})` }} aria-hidden />
       <main className="wrap stack-lg" style={{ paddingBottom: 16 }}>
         <header className="home-head">
-          <img src={IMG.mark} alt="Elite Moms" width={40} height={40} style={{ borderRadius: 12 }} />
-          <span className="grow" />
-          <button className="icon-btn" aria-label="الوضع الليلي" onClick={toggle}>{mode === 'dark' ? <Sun size={20} /> : <Moon size={20} />}</button>
+          <img src={IMG.mark} alt="Elite Moms" width={48} height={48} className="home-mark" />
+          <div className="home-hello grow"><div className="date">{formatArabicDate(today)}</div><h1>أنا وطفلي</h1><p>وقت أقل… أثر أكبر</p></div>
         </header>
-        <div className="home-hello"><div className="date">{formatArabicDate(today)}</div><h1>أنا وطفلي</h1><p>وقت أقل… أثر أكبر 🌸</p></div>
 
         {!child ? (
-          <Link to="/children" className="program-card start-card">
+          <Link to="/children?add=1" className="program-card start-card">
             <span className="small" style={{ opacity: .95 }}>ابدئي هنا</span>
             <span className="big">أضيفي طفلك</span>
             <span className="small">اسمه وتاريخ ميلاده، وبعدها نقترح عليكي أول درس <ChevronLeft size={14} style={{ verticalAlign: 'middle' }} /></span>
@@ -60,30 +64,35 @@ export function Home() {
           </Link>
         ) : null}
 
-        <section>
-          <div className="section-head"><h3>أطفالي</h3><Link to="/children" className="link small">تعديل</Link></div>
-          <div className="kids-strip">
-            {kids.map((k) => <Link key={k.id} to="/child" onClick={() => setActiveChild(k.id)}><span className="avatar">{k.avatar}</span>{k.name}</Link>)}
-            <Link to="/children"><span className="avatar"><Plus size={24} /></span>إضافة</Link>
-          </div>
-        </section>
-
-        <section>
-          <div className="group-label">الأقسام</div>
-          <div className="feat-grid">
-            {SECTIONS.map((f) => (
-              <Link key={f.to} to={f.to} className={`feat ${f.tone}`}>
-                <span className="fi" style={{ fontSize: 22 }}>{f.icon}</span>
-                <span className="bgicon" style={{ fontSize: 90 }} aria-hidden>{f.icon}</span>
-                <h3>{f.title}</h3><p>{f.sub}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <Link to="/situations" className="sos">
-          <LifeBuoy size={28} /><span className="grow"><b>عندي موقف صعب</b><div className="small" style={{ opacity: .9 }}>{SITUATIONS.length} موقف: تعملي إيه دلوقتي… وتقولي إيه</div></span><ChevronLeft size={20} />
+          <span className="sos-ic"><LifeBuoy size={22} /></span>
+          <span className="grow"><b>عندي موقف صعب</b><div className="small">{SITUATIONS.length} موقف: تعملي إيه دلوقتي… وتقولي إيه</div></span>
+          <ChevronLeft size={20} />
         </Link>
+
+        {kids.length > 0 && (
+          <section>
+            <div className="section-head"><h3>أطفالي</h3><Link to="/children" className="link small">تعديل</Link></div>
+            <div className="kids-strip">
+              {kids.map((k) => <Link key={k.id} to="/child" onClick={() => setActiveChild(k.id)}><span className="avatar">{k.avatar}</span>{k.name}</Link>)}
+              <Link to="/children?add=1"><span className="avatar add"><Plus size={22} /></span>إضافة</Link>
+            </div>
+          </section>
+        )}
+
+        {GROUPS.map((g) => (
+          <section key={g.label}>
+            <div className="group-label">{g.label}</div>
+            <div className="feat-grid">
+              {g.items.map(({ to, Icon, title, sub, tone }) => (
+                <Link key={to} to={to} className={`feat t-${tone}`}>
+                  <span className="fi"><Icon size={22} strokeWidth={1.9} /></span>
+                  <h3>{title}</h3><p>{sub}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
       </main>
     </div>
   );

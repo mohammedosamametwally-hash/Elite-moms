@@ -17,6 +17,6 @@ export function weekday(date: string): number {
 }
 export function formatArabicDate(iso: string, opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' }): string {
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d, 12).toLocaleDateString('ar-EG', opts);
+  return new Date(y, m - 1, d, 12).toLocaleDateString('ar-EG-u-nu-latn', opts);
 }
 export const DAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];

@@ -58,7 +58,7 @@ export function CalendarPage() {
       <section className="card">
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
           <button className="icon-btn sm" aria-label="الشهر اللي فات" onClick={() => shift(-1)}><ChevronRight size={18} /></button>
-          <b>{new Date(y, m - 1, 1).toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' })}</b>
+          <b>{new Date(y, m - 1, 1).toLocaleDateString('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' })}</b>
           <button className="icon-btn sm" aria-label="الشهر الجاي" onClick={() => shift(1)}><ChevronLeft size={18} /></button>
         </div>
         <div className="cal-grid">

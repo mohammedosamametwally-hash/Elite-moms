@@ -22,7 +22,7 @@ export function StoryReader() {
   const go = (n: number) => setI(Math.max(0, Math.min(pages.length, n)));
   const label = withCover ? (i === 0 ? 'الغلاف' : `صفحة ${i} من ${pages.length - 1}`) : `${i + 1} / ${pages.length}`;
   return (
-    <Screen title={s.title} sub={s.valueKeys.join(' • ')} back="/stories" actions={<><FavButton kind="story" id={s.id} /><button className="icon-btn" aria-label="قصة الليلة في التقويم" onClick={() => setCal(true)}><CalendarPlus size={20} /></button></>}>
+    <Screen title={s.title} sub={s.valueKeys.filter((v) => v !== s.title).join(' • ') || undefined} back="/stories" actions={<><FavButton kind="story" id={s.id} /><button className="icon-btn" aria-label="قصة الليلة في التقويم" onClick={() => setCal(true)}><CalendarPlus size={20} /></button></>}>
       <OriginBadge origin={s.origin} />
       {!end && p ? (
         <>

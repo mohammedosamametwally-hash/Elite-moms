@@ -34,7 +34,7 @@ function ScrollTop() {
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return null;
 }
-const FULLSCREEN = [/^\/lesson\//, /^\/videos\/play\//, /^\/islamic\/[^/]+/];
+const FULLSCREEN = [/^\/lesson\//, /^\/videos\/play\//, /^\/islamic\/[^/]+/, /^\/stories\/[^/]+/];
 function TabBar() {
   const { pathname } = useLocation();
   if (FULLSCREEN.some((r) => r.test(pathname))) return null;

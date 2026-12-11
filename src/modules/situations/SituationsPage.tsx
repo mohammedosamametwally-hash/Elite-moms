@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Heart, MessageCircleQuestion, ShieldAlert, Sun, type LucideIcon } from 'lucide-react';
 import { Empty, FavButton, Screen, Search, matches } from '../../ui/kit';
 import { useFavorites } from '../../core/favorites';
 import { SITUATIONS, SITUATION_GROUPS, situationById, type Situation } from './situationsData';
@@ -12,15 +13,16 @@ export function SituationsHome() {
   return (
     <Screen title="عندي موقف صعب" sub="خدي نفس… ودوري على الموقف" back="/">
       <Search value={q} onChange={setQ} placeholder="مثلاً: بيضرب، مش بينام، بيكذب" />
-      {favs.size > 0 && !q && <section><h3 className="group-title">❤️ اللي حفظتيها</h3><Rows list={SITUATIONS.filter((s) => favs.has(s.id))} /></section>}
+      {favs.size > 0 && !q && <section><h3 className="group-title">اللي حفظتيها</h3><Rows list={SITUATIONS.filter((s) => favs.has(s.id))} /></section>}
       {groups.map((g) => { const l = list.filter((s) => s.group === g); return l.length ? <section key={g}><h3 className="group-title">{SITUATION_GROUPS[g]}</h3><Rows list={l} /></section> : null; })}
       {!list.length && <Empty icon="🔍" text="مش لاقية الموقف؟ جربي كلمة تانية" />}
       <div className="notice review small">النصايح عامة وتحت مراجعة أخصائية نفسية للأطفال — مش بديل عن الاستشارة.</div>
     </Screen>
   );
 }
+const GROUP_ICON: Record<Situation['group'], LucideIcon> = { feelings: Heart, behavior: ShieldAlert, daily: Sun, questions: MessageCircleQuestion };
 function Rows({ list }: { list: Situation[] }) {
-  return <div className="card flat list">{list.map((s) => <Link key={s.id} to={`/situations/${s.id}`} className="list-row"><span className="tile-icon">{s.icon}</span><span className="grow"><div className="t">{s.title}</div></span></Link>)}</div>;
+  return <div className="card flat list">{list.map((s) => <Link key={s.id} to={`/situations/${s.id}`} className="list-row"><span className="tile-icon">{(() => { const I = GROUP_ICON[s.group]; return <I size={20} strokeWidth={1.9} />; })()}</span><span className="grow"><div className="t">{s.title}</div></span></Link>)}</div>;
 }
 
 export function SituationPage() {

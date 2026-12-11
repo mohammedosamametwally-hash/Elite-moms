@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 type Mode = 'light' | 'dark';
 const KEY = 'em:mode';
-function initial(): Mode { try { const v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark') return v; } catch { /* */ } return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+/** Dark mode is off until every screen is themed (DESIGN.md → Dark mode). Flip DARK_READY to bring it back. */
+const DARK_READY = false;
+function initial(): Mode { if (!DARK_READY) return 'light'; try { const v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark') return v; } catch { /* */ } return typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
 export const applyMode = (m: Mode) => { document.documentElement.dataset.mode = m; };
 export function useMode(): [Mode, () => void] {
   const [m, setM] = useState<Mode>(initial);

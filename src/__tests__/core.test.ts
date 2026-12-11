@@ -116,7 +116,7 @@ describe('content', () => {
     expect(Object.keys(PRICES)).toHaveLength(307);
     expect(Object.values(PRICES).filter((p) => p.from).length).toBe(161);
     expect(Object.values(PRICES).every((p) => p.from === null || p.from > 0)).toBe(true);
-    expect(priceLabel('place-p002')).toContain('١٥٠');
+    expect(priceLabel('place-p002')).toContain('150');
     expect(priceLabel('place-p001')).toBeUndefined();
   });
   it('price ranges: boundaries, unknown price hidden, budget', () => {

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronRight, Heart, Search as SearchIcon, X, Lightbulb, HelpCircle, FlaskConical } from 'lucide-react';
+import { ChevronRight, Heart, Search as SearchIcon, X, Lightbulb, HelpCircle, FlaskConical } from 'lucide-react';
 import type { DataOrigin, Media } from '../content/types';
 import { toggleFavorite, useFavorites, type FavoriteKind } from '../core/favorites';
 import { asset } from './assets';
@@ -36,7 +36,7 @@ export function HeroScreen(props: { title: string; sub?: string; image?: string;
       {props.image && <div className="bg-photo" style={bg} aria-hidden />}
       <header className={`hero ${props.heroClass ?? ''}`} style={bg}>
         <div className="hero-bar">
-          {props.back !== false && <button className="glass-btn" aria-label="رجوع" onClick={() => nav(props.back || '/')}><ArrowRight size={20} /></button>}
+          {props.back !== false && <button className="glass-btn" aria-label="رجوع" onClick={() => nav(props.back || '/')}><ChevronRight size={22} /></button>}
           <span className="grow" />
           {props.actions}
         </div>
@@ -134,7 +134,7 @@ export function HelpButton({ onClick, glass }: { onClick: () => void; glass?: bo
 export function Purpose({ title, points }: { title: string; points: string[] }) {
   return (
     <section className="card">
-      <div className="card-title">💗 {title}</div>
+      <div className="card-title">{title}</div>
       <div className="tags" style={{ marginTop: 10 }}>{points.map((p) => <span key={p} className="tag rose" style={{ fontSize: 13, padding: '4px 12px' }}>{p}</span>)}</div>
     </section>
   );

@@ -29,7 +29,7 @@ export function StoriesHome() {
           <Link key={s.id} to={`/stories/${s.id}`} className="h-row">
             <Art media={s.cover} size={40} />
             <span style={{ minWidth: 0 }}><div className="t">{s.title} <OriginBadge origin={s.origin} inline /></div><div className="d">{s.summary}</div>
-              <div className="tags" style={{ marginTop: 4 }}>{s.valueKeys.map((v) => <span key={v} className="tag rose">{v}</span>)}{rangeText(s.ageMin, s.ageMax) && <span className="tag">{rangeText(s.ageMin, s.ageMax)}</span>}</div></span>
+              <div className="tags" style={{ marginTop: 4 }}>{s.valueKeys.filter((v) => v !== s.title).map((v) => <span key={v} className="tag rose">{v}</span>)}{rangeText(s.ageMin, s.ageMax) && <span className="tag">{rangeText(s.ageMin, s.ageMax)}</span>}</div></span>
             <FavButton kind="story" id={s.id} />
           </Link>
         ))}

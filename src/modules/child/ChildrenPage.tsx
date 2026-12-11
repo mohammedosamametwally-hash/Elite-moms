@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { Screen, Sheet, toast } from '../../ui/kit';
 import { children, setActiveChild, useChildren, type Child } from '../../core/children/children';
@@ -9,6 +10,8 @@ const AVATARS = ['👦', '👧', '🧒', '👶', '🦁', '🐰', '🦋', '🌟',
 export function ChildrenPage() {
   const list = useChildren();
   const [edit, setEdit] = useState<Partial<Child> | null>(null);
+  const [params, setParams] = useSearchParams();
+  useEffect(() => { if (params.get('add') === '1') { setEdit({ avatar: '🧒' }); setParams({}, { replace: true }); } }, [params, setParams]);
   const save = () => {
     if (!edit?.name?.trim()) return toast('اكتبي الاسم');
     const c = children.upsert({ id: edit.id ?? uid('child'), name: edit.name.trim(), birthDate: edit.birthDate || undefined, avatar: edit.avatar ?? '🧒', gender: edit.gender });
