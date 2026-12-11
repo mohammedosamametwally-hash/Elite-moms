@@ -5,7 +5,7 @@ import { setActiveChild, useActiveChild, useChildren } from '../../core/children
 import { useCollection } from '../../core/storage/useCollection';
 import { calendarEvents } from '../../core/calendar/calendar';
 import { LESSONS, islamicDone, lessonOf } from '../islamic/data';
-import { formatArabicDate, localDate } from '../../core/ids';
+import { arDigits, formatArabicDate, localDate } from '../../core/ids';
 import { SITUATIONS } from '../situations/situationsData';
 
 interface Feat { to: string; Icon: LucideIcon; title: string; sub: string; tone: string }
@@ -67,7 +67,7 @@ export function Home() {
 
         <Link to="/situations" className="sos">
           <span className="sos-ic"><LifeBuoy size={22} /></span>
-          <span className="grow"><b>عندي موقف صعب</b><div className="small">{SITUATIONS.length} موقف: تعملي إيه دلوقتي… وتقولي إيه</div></span>
+          <span className="grow"><b>عندي موقف صعب</b><div className="small">{arDigits(SITUATIONS.length)} موقف: تعملي إيه دلوقتي… وتقولي إيه</div></span>
           <ChevronLeft size={20} />
         </Link>
 
