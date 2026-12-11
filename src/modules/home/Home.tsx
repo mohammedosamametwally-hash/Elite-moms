@@ -14,23 +14,23 @@ interface Group { label: string; items: Feat[] }
 const GROUPS: Group[] = [
   { label: 'وقتنا سوا', items: [
     { to: '/stories', Icon: BookOpen, title: 'قصص قبل النوم', sub: 'كل حكاية قيمة', tone: 'plum' },
-    { to: '/activities', Icon: Palette, title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'rose' },
-    { to: '/outings', Icon: MapPin, title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'amber' },
-    { to: '/traditions', Icon: Users, title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'sage' },
+    { to: '/activities', Icon: Palette, title: 'أنشطة', sub: 'بحاجات من البيت', tone: 'pink' },
+    { to: '/outings', Icon: MapPin, title: 'خروجات', sub: 'أماكن + ببلاش', tone: 'brown' },
+    { to: '/traditions', Icon: Users, title: 'عادات عيلتنا', sub: 'ذكريات بتتكرر', tone: 'rose' },
   ] },
   { label: 'ديني وأخلاقي', items: [
-    { to: '/islamic', Icon: MoonStar, title: 'التربية الإسلامية', sub: 'أعرف ربي وديني مع ماما', tone: 'sage' },
+    { to: '/islamic', Icon: MoonStar, title: 'التربية الإسلامية', sub: 'أعرف ربي وديني مع ماما', tone: 'green' },
     { to: '/islands', Icon: TreePalm, title: 'الجزر', sub: 'الأخلاق • القرآن • الأذكار', tone: 'blue' },
   ] },
   { label: 'أدواتي', items: [
-    { to: '/rewards', Icon: Star, title: 'لوحة المكافآت', sub: 'اتفاق ونجوم', tone: 'amber' },
-    { to: '/videos', Icon: Clapperboard, title: 'الفيديوهات', sub: 'مختارة وبمؤقت', tone: 'plum' },
+    { to: '/rewards', Icon: Star, title: 'لوحة المكافآت', sub: 'اتفاق ونجوم', tone: 'white' },
+    { to: '/videos', Icon: Clapperboard, title: 'الفيديوهات', sub: 'مختارة وبمؤقت', tone: 'white' },
   ] },
   { label: 'طفلي', items: [
-    { to: '/child?tab=growth', Icon: Ruler, title: 'نمو طفلي', sub: 'قياسات وتطعيمات وفيتامينات', tone: 'sage' },
-    { to: '/child?tab=schedule', Icon: CalendarCheck, title: 'جدول طفلي', sub: 'تمارين ودروس ومواعيد', tone: 'blue' },
-    { to: '/memories', Icon: Camera, title: 'ذكرياتنا', sub: 'صور سنة ورا سنة', tone: 'rose' },
-    { to: '/child?tab=stats', Icon: ChartColumn, title: 'إحصائيات طفلي', sub: 'وضعه في كل قسم', tone: 'plum' },
+    { to: '/child?tab=growth', Icon: Ruler, title: 'نمو طفلي', sub: 'قياسات وتطعيمات وفيتامينات', tone: 'white' },
+    { to: '/child?tab=schedule', Icon: CalendarCheck, title: 'جدول طفلي', sub: 'تمارين ودروس ومواعيد', tone: 'white' },
+    { to: '/memories', Icon: Camera, title: 'ذكرياتنا', sub: 'صور سنة ورا سنة', tone: 'white' },
+    { to: '/child?tab=stats', Icon: ChartColumn, title: 'إحصائيات طفلي', sub: 'وضعه في كل قسم', tone: 'white' },
   ] },
 ];
 
@@ -85,9 +85,11 @@ export function Home() {
             <div className="group-label">{g.label}</div>
             <div className="feat-grid">
               {g.items.map(({ to, Icon, title, sub, tone }) => (
-                <Link key={to} to={to} className={`feat t-${tone}`}>
+                <Link key={to} to={to} className={`feat ${tone}`}>
                   <span className="fi"><Icon size={22} strokeWidth={1.9} /></span>
+                  <span className="bgicon" aria-hidden><Icon size={104} strokeWidth={1.1} /></span>
                   <h3>{title}</h3><p>{sub}</p>
+                  <span className="fchev" aria-hidden><ChevronLeft size={16} /></span>
                 </Link>
               ))}
             </div>
