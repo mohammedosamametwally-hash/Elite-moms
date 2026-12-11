@@ -8,12 +8,14 @@ The service worker (sw.js) caches the images for offline use (see tools/inject_n
 Usage:
   python3 tools/externalize_media.py           # rewrite the five files, write media/<section>/*
   python3 tools/externalize_media.py --check   # compare against git HEAD; exits 1 on any non-image change
+  python3 tools/externalize_media.py elite-moms.html   # one file only (a file already done has nothing left to move)
 Run after every rebuild of a section file, before tools/inject_nav.py.
 """
 import base64, hashlib, json, pathlib, re, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-FILES = {'app.html': 'app', 'home.html': 'home', 'me.html': 'me', 'money.html': 'money', 'relationship.html': 'relationship'}
+FILES = {'app.html': 'app', 'home.html': 'home', 'me.html': 'me', 'money.html': 'money', 'relationship.html': 'relationship',
+         'elite-moms.html': 'world'}
 EXT = {'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg'}
 MIN_B64 = 8000  # small icons stay inline
 DATA = re.compile(r'data:(image/(?:webp|png|jpeg|gif|svg\+xml));base64,([A-Za-z0-9+/=]+)')
@@ -54,10 +56,13 @@ def normalize(text, from_media):
 def check():
     ok = True
     for name, section in FILES.items():
-        old = subprocess.run(['git', '-C', str(root), 'show', f'HEAD:{name}'], capture_output=True, check=True).stdout.decode('utf-8')
+        got = subprocess.run(['git', '-C', str(root), 'show', f'HEAD:{name}'], capture_output=True)
+        if got.returncode:
+            print(f'{name}: not in git HEAD yet, nothing to compare'); continue
+        old = got.stdout.decode('utf-8')
         new = (root / name).read_text(encoding='utf-8')
         # strip the injected shared blocks, which inject_nav.py owns
-        strip = lambda t: re.sub(r'<link rel="manifest"[^>]*>\n?', '', re.sub(r'<!--elite-(?:nav|head)-->.*?<!--/elite-(?:nav|head)-->\n?', '', t, flags=re.S), count=1)
+        strip = lambda t: re.sub(r'<link rel="manifest"[^>]*>\n?', '', re.sub(r'<!--elite-(?:nav|head|pwa)-->.*?<!--/elite-(?:nav|head|pwa)-->\n?', '', t, flags=re.S), count=1)
         a, b = normalize(strip(old), False), normalize(strip(new), True)
         same = a == b
         # every image path must exist and hold the same bytes, in the same order
@@ -74,5 +79,7 @@ if __name__ == '__main__':
     if '--check' in sys.argv:
         check()
     else:
+        only = [a for a in sys.argv[1:] if a in FILES]
         for n, sec in FILES.items():
-            externalize(n, sec)
+            if not only or n in only:
+                externalize(n, sec)
