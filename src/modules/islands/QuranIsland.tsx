@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, ChevronLeft, Play, RefreshCw, Settings2, Sparkles } from 'lucide-react';
-import { Empty, HeroScreen, ReviewNote, Sheet, toast } from '../../ui/kit';
+import { HeroScreen, NeedChild, ReviewNote, Sheet, toast } from '../../ui/kit';
 import { IMG } from '../../ui/assets';
 import { ChildSwitcher } from '../../ui/ChildSwitcher';
 import { useCollection } from '../../core/storage/useCollection';
@@ -57,7 +57,7 @@ export function QuranIsland() {
   return (
     <HeroScreen title="جزيرة القرآن" sub="جزء عمّ… ربع ساعة كل يوم مع ماما" image={IMG.islamic} back="/islands"
       actions={<>{plan && <button className="glass-btn" aria-label="إعدادات الخطة" onClick={() => setSetup(true)}><Settings2 size={20} /></button>}<ChildSwitcher /></>}>
-      {!child ? <Empty icon="👶" text="أضيفي طفلك الأول"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty> : (
+      {!child ? <NeedChild /> : (
         <>
           {plan ? (
             <section className="program-card" style={{ background: 'linear-gradient(150deg,#3f8f6e,#2b6650)' }}>
@@ -70,7 +70,7 @@ export function QuranIsland() {
           ) : (
             <>
               <section className="card stack">
-                <div className="card-title">🌱 خطة حفظ جزء عمّ لـ{child.name}</div>
+                <div className="card-title">خطة حفظ جزء عمّ لـ{child.name}</div>
                 <p className="small">إنتِ بتحددي هيختم إمتى، وبيحفظ إمتى، وتسمّعيله إمتى — وإحنا نقسّم السور على أيامك وننزّلها في التقويم.</p>
                 <button className="btn primary block lg" onClick={() => setSetup(true)}><Sparkles size={20} /> اعملي الخطة</button>
               </section>
@@ -87,7 +87,7 @@ export function QuranIsland() {
 
           {needReview.length > 0 && (
             <section className="card" style={{ borderColor: '#e0a23a' }}>
-              <div className="card-title">🔁 محتاج يراجعها</div>
+              <div className="card-title">محتاج يراجعها</div>
               <div className="chips" style={{ marginTop: 8 }}>{needReview.map((s) => <Link key={s.n} className="chip-btn" to={`/islands/quran/${s.n}`}>{s.name}</Link>)}</div>
               <p className="small muted" style={{ marginTop: 6 }}>ابدئي بيها في يوم المراجعة قبل أي حاجة.</p>
             </section>

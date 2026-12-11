@@ -63,7 +63,7 @@ export function SurahPage() {
       <div className="small muted">الفيديو من «{PLAYLIST.channel}»</div>
 
       <section className="card stack" style={{ alignItems: 'center', textAlign: 'center' }}>
-        <div className="card-title">🔁 عدّاد التكرار</div>
+        <div className="card-title">عدّاد التكرار</div>
         <div className="star-track" aria-label={`${count} من ${reps}`}>{Array.from({ length: reps }, (_, i) => <span key={i} className={`s ${i < count ? 'on' : ''}`}>⭐</span>)}</div>
         <div className="row" style={{ justifyContent: 'center' }}>
           <button className="btn primary lg" onClick={() => setCount((c) => { const x = Math.min(reps, c + 1); if (x === reps && c < reps) toast('برافو! كمّلتوا التكرار 🎉'); return x; })}>كررناها مرة</button>

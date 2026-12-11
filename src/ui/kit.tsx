@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ChevronRight, Heart, Search as SearchIcon, X, Lightbulb, HelpCircle, FlaskConical } from 'lucide-react';
+import { Baby, BookOpen, Camera, ChevronRight, Clapperboard, Heart, Leaf, MapPin, MoonStar, Palette, Search as SearchIcon, X, Lightbulb, HelpCircle, FlaskConical, type LucideIcon } from 'lucide-react';
 import type { DataOrigin, Media } from '../content/types';
 import { toggleFavorite, useFavorites, type FavoriteKind } from '../core/favorites';
 import { asset } from './assets';
@@ -95,8 +95,16 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   );
 }
 
+/** Empty states use line icons (DESIGN.md); legacy emoji names map to the same set. */
+const EMPTY_ICONS: Record<string, LucideIcon> = { '🔍': SearchIcon, '🤔': HelpCircle, '🎬': Clapperboard, '📖': BookOpen, '📗': BookOpen, '🎨': Palette, '📸': Camera, '🕌': MoonStar, '🌿': Leaf, '📍': MapPin, '👶': Baby };
 export function Empty({ icon, text, children }: { icon: ReactNode; text: string; children?: ReactNode }) {
-  return <div className="empty"><span className="tile-icon lg">{icon}</span><div>{text}</div>{children}</div>;
+  const I = typeof icon === 'string' ? EMPTY_ICONS[icon] : undefined;
+  return <div className="empty"><span className="tile-icon lg">{I ? <I size={26} strokeWidth={1.9} /> : icon}</span><div>{text}</div>{children}</div>;
+}
+/** Shown wherever a screen needs a child first: one tap to the add form. */
+export function NeedChild({ text = 'أضيفي طفلك الأول عشان تبدئي' }: { text?: string }) {
+  const nav = useNavigate();
+  return <Empty icon="👶" text={text}><button className="btn primary" onClick={() => nav('/children?add=1')}>إضافة طفل</button></Empty>;
 }
 
 let toastSetter: ((t: string | null) => void) | null = null;

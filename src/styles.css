@@ -539,3 +539,5 @@ body { background: linear-gradient(180deg, #f9ebe6 0, rgba(249, 235, 230, 0) 260
 .tabbar { background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(60, 47, 46, .14); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .tabbar a.active { color: var(--rose-ink); }
 .tabbar a.active .ic { background: var(--blush); }
+.empty .tile-icon.lg { background: var(--blush); color: var(--rose-ink); }
+.how { background: var(--surface); }

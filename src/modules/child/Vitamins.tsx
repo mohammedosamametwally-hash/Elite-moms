@@ -29,7 +29,7 @@ export function Vitamins({ child }: { child: Child }) {
   const del = (s: Supplement) => { if (!confirm(`نشيل «${s.name}» وتذكيراته؟`)) return; schedules.removeMany(s.scheduleIds); supplements.remove(s.id); };
   return (
     <section className="stack" style={{ gap: 10 }}>
-      <h3 className="group-title">💊 الفيتامينات والمعادن</h3>
+      <h3 className="group-title">الفيتامينات والمعادن</h3>
       <div className="notice review small">اكتبي الاسم والجرعة ومواعيدها زي ما دكتور الأطفال كاتبها بالظبط — التطبيق بيفكرك بس، ومبيقترحش أي دواء أو جرعة.</div>
       {list.length > 0 && <div className="card flat list">{list.map((s) => (
         <div key={s.id} className="list-row"><span className="tile-icon">💊</span><span className="grow"><div className="t">{s.name}</div><div className="d">{s.dose} • {s.times.join('، ')}</div></span>

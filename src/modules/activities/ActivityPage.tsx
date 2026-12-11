@@ -34,9 +34,9 @@ export function ActivityPage() {
         <div className="fact"><small>الأدوات</small><b>{a.materials.length}</b></div>
         <div className="fact"><small>الخطوات</small><b>{a.steps.length}</b></div>
       </div>
-      {a.materials.length > 0 && <section className="card"><div className="card-title">🧺 هنحتاج</div><div className="material-list" style={{ marginTop: 10 }}>{a.materials.map((m) => <span key={m}>{m}</span>)}</div></section>}
-      <section className="card"><div className="card-title">👣 الخطوات</div><ol className="numbered" style={{ marginTop: 10 }}>{a.steps.map((s) => <li key={s}>{s}</li>)}</ol></section>
-      {a.skills.length > 0 && <section className="card"><div className="card-title">🌱 بينمّي</div><ul className="ticks" style={{ marginTop: 8 }}>{a.skills.map((s) => <li key={s}>{s}</li>)}</ul></section>}
+      {a.materials.length > 0 && <section className="card"><div className="card-title">هنحتاج</div><div className="material-list" style={{ marginTop: 10 }}>{a.materials.map((m) => <span key={m}>{m}</span>)}</div></section>}
+      <section className="card"><div className="card-title">الخطوات</div><ol className="numbered" style={{ marginTop: 10 }}>{a.steps.map((s) => <li key={s}>{s}</li>)}</ol></section>
+      {a.skills.length > 0 && <section className="card"><div className="card-title">بينمّي</div><ul className="ticks" style={{ marginTop: 8 }}>{a.skills.map((s) => <li key={s}>{s}</li>)}</ul></section>}
       {a.safety.length > 0 && <div className="notice">⚠️ {a.safety.join(' • ')}</div>}
       <div className="action-bar">
         <button className="btn primary" onClick={() => setCal(true)}><CalendarPlus size={18} /> في التقويم</button>

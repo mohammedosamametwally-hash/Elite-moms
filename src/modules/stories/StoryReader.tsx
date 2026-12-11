@@ -69,7 +69,7 @@ function StoryEnd({ s, again }: { s: Story; again: () => void }) {
   const qs = [['🔎 حصل إيه؟', s.questions.what], ['💗 حسّ بإيه؟', s.questions.feel], ['🙋 وإنت؟', s.questions.you]].filter((x) => x[1]) as [string, string][];
   return (
     <>
-      {s.lesson && <section className="card tint"><div className="card-title">🌟 الدرس</div><p style={{ marginTop: 6 }}>{s.lesson}</p>{s.evidence && <div className="small muted" style={{ marginTop: 6 }}>📖 {s.evidence}</div>}</section>}
+      {s.lesson && <section className="card tint"><div className="card-title">الدرس</div><p style={{ marginTop: 6 }}>{s.lesson}</p>{s.evidence && <div className="small muted" style={{ marginTop: 6 }}>📖 {s.evidence}</div>}</section>}
       <section className="card"><div className="card-title">اسأليه قبل النوم</div>
         {qs.length ? <ul className="ticks" style={{ marginTop: 8 }}>{qs.map(([k, v]) => <li key={k}><span><b>{k}</b> {v}</span></li>)}</ul>
           : <p className="small muted" style={{ marginTop: 6 }}>حصل إيه في القصة؟ البطل حسّ بإيه؟ ولو كنت مكانه هتعمل إيه؟</p>}

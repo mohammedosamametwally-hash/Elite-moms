@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, Undo2, Gift } from 'lucide-react';
-import { HeroScreen, Sheet, toast, Empty } from '../../ui/kit';
+import { HeroScreen, Sheet, toast, Empty, NeedChild } from '../../ui/kit';
 import { IMG } from '../../ui/assets';
 import { StarTrack } from '../../ui/StarTrack';
 import { ChildSwitcher } from '../../ui/ChildSwitcher';
@@ -27,14 +27,14 @@ export function RewardsPage() {
   return (
     <HeroScreen title="لوحة المكافآت" sub="اتفاق واضح… ونجوم… ومكافأة ليها قيمة" image={IMG.rewards} actions={<ChildSwitcher />}>
       <section className="card tint stack" style={{ gap: 6 }}>
-        <div className="card-title">💡 قبل ما تبدئي</div>
+        <div className="card-title">قبل ما تبدئي</div>
         <ul className="ticks small">
           <li>المكافأة مؤقتة: بنستخدمها لحد ما العادة تثبت، وبعدين نقلّلها تدريجيًا ونكتفي بالتشجيع.</li>
           <li>اختاري مكافأة ليها قيمة وذكرى (وقت معاكي، خروجة) مش حاجة تتشترى كل مرة.</li>
           <li>اتفاق واحد أو اتنين بس في نفس الوقت، وخطوات صغيرة واضحة.</li>
         </ul>
       </section>
-      {!child ? <Empty icon="👶" text="أضيفي طفل الأول" /> : (
+      {!child ? <NeedChild /> : (
         <>
           {active.map((a) => (
             <section key={a.id} className="reward-strip">

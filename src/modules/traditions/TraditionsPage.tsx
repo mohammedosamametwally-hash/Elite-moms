@@ -26,7 +26,7 @@ export function TraditionsPage() {
     <HeroScreen title="عادات عيلتنا" sub="حاجات صغيرة بتتكرر… وبتفضل في ذاكرته العمر كله" image={IMG.outings} actions={<HelpButton glass onClick={() => setHelp(true)} />}>
       <HowItWorks id="traditions" title="إزاي؟" open={help} onClose={() => setHelp(false)} steps={['اختاري عادة أو اكتبي عادتكم.', 'حددي اليوم — تتكرر لوحدها في التقويم.', 'صوّري كل مرة — هتتجمع الصور سنة ورا سنة.']} />
       <Purpose title="ليه عادات؟" points={['أمان وانتماء', 'ذكريات', 'هوية العيلة', 'وقت من غير شاشات']} />
-      <section className="card tint"><div className="card-title">🗣️ سؤال قعدة الجمعة</div><p style={{ marginTop: 6, fontWeight: 700 }}>{fridayTopic()}</p></section>
+      <section className="card tint"><div className="card-title">سؤال قعدة الجمعة</div><p style={{ marginTop: 6, fontWeight: 700 }}>{fridayTopic()}</p></section>
       {list.length > 0 && (
         <section className="stack">
           <h3 className="group-title">عاداتنا</h3>

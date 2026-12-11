@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, Trash2 } from 'lucide-react';
-import { Empty, Screen, Seg, Sheet, toast } from '../../ui/kit';
+import { NeedChild, Screen, Seg, Sheet, toast } from '../../ui/kit';
 import { ChildSwitcher } from '../../ui/ChildSwitcher';
 import { useCollection } from '../../core/storage/useCollection';
 import { useActiveChild, type Child } from '../../core/children/children';
@@ -19,11 +19,11 @@ export function ChildPage() {
   const [params, setParams] = useSearchParams();
   const tab = (['growth', 'schedule', 'stats'].includes(params.get('tab') ?? '') ? params.get('tab') : 'growth') as Tab;
   const setTab = (t: Tab) => setParams({ tab: t }, { replace: true });
-  if (!child) return <Screen title="ملف طفلي" back="/"><Empty icon="👶" text="أضيفي طفلك الأول"><Link className="btn primary" to="/children">إضافة طفل</Link></Empty></Screen>;
+  if (!child) return <Screen title="ملف طفلي" back="/"><NeedChild /></Screen>;
   return (
     <Screen title={child.name} sub={ageText(age)} back="/" actions={<ChildSwitcher />}>
       <Seg value={tab} onChange={setTab} options={[{ id: 'growth', label: 'النمو والصحة' }, { id: 'schedule', label: 'جدوله' }, { id: 'stats', label: 'إحصائياته' }]} />
-      {tab === 'growth' && <><Growth child={child} /><h3 className="group-title">💉 التطعيمات</h3><Health child={child} /><Vitamins child={child} /></>}
+      {tab === 'growth' && <><Growth child={child} /><h3 className="group-title">التطعيمات</h3><Health child={child} /><Vitamins child={child} /></>}
       {tab === 'schedule' && <Schedule child={child} />}
       {tab === 'stats' && <Stats child={child} />}
     </Screen>
@@ -56,12 +56,12 @@ function Growth({ child }: { child: Child }) {
       {list.length > 0 && <div className="card flat list">{list.map((g) => <div key={g.id} className="list-row"><span className="grow"><div className="t">{formatArabicDate(g.date)}</div><div className="d">{g.weightKg ? `${g.weightKg} كجم` : ''} {g.heightCm ? `• ${g.heightCm} سم` : ''}</div></span><button className="icon-btn sm" aria-label="حذف" onClick={() => growth.remove(g.id)}><Trash2 size={16} /></button></div>)}</div>}
       {band ? (
         <>
-          <section className="card"><div className="card-title">🌱 غالبًا في سن {band.label}</div><ul className="ticks" style={{ marginTop: 8 }}>{band.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+          <section className="card"><div className="card-title">غالبًا في سن {band.label}</div><ul className="ticks" style={{ marginTop: 8 }}>{band.skills.map((s) => <li key={s}>{s}</li>)}</ul>
             <p className="small muted" style={{ marginTop: 8 }}>كل طفل ليه سرعته — دي علامات تقريبية.</p></section>
-          <section className="card" style={{ borderColor: 'var(--warning)' }}><div className="card-title">🩺 كلمي الدكتور لو</div><ul className="ticks" style={{ marginTop: 8 }}>{band.redFlags.map((s) => <li key={s}>{s}</li>)}</ul></section>
+          <section className="card" style={{ borderColor: 'var(--warning)' }}><div className="card-title">كلمي الدكتور لو</div><ul className="ticks" style={{ marginTop: 8 }}>{band.redFlags.map((s) => <li key={s}>{s}</li>)}</ul></section>
         </>
       ) : <div className="notice">أضيفي تاريخ الميلاد عشان نوريكي مراحل النمو.</div>}
-      <section className="card"><div className="card-title">📋 الأوزان والأطوال التقريبية حسب العمر</div>
+      <section className="card"><div className="card-title">الأوزان والأطوال التقريبية حسب العمر</div>
         <p className="small muted" style={{ marginTop: 6 }}>⏳ الجدول بانتظار البيانات الرسمية المعتمدة — هيظهر هنا فور إضافتها. لحد وقتها قارني بمنحنى النمو في كارت الطفل عند دكتور الأطفال.</p></section>
       <div className="notice review small">معلومات عامة تحت مراجعة طبيب أطفال — مش تشخيص.</div>
       <Sheet open={open} onClose={() => setOpen(false)} title="قياس جديد">

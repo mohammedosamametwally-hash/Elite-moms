@@ -31,11 +31,11 @@ export function SituationPage() {
   if (!s) return <Screen title="الموقف" back="/situations"><Empty icon="🤔" text="مش موجود" /></Screen>;
   return (
     <Screen title={s.title} back="/situations" actions={<FavButton kind="situation" id={s.id} />}>
-      <section className="card"><div className="card-title">🧠 ليه بيحصل في السن ده؟</div><p style={{ marginTop: 6, lineHeight: 1.9 }}>{s.why}</p></section>
-      <section className="card" style={{ borderColor: 'var(--primary)' }}><div className="card-title">⚡ دلوقتي حالًا</div><ol className="numbered" style={{ marginTop: 10 }}>{s.now.map((x) => <li key={x}>{x}</li>)}</ol></section>
-      <section className="card tint"><div className="card-title">💬 قوليله</div><p style={{ marginTop: 6, fontSize: 18, fontWeight: 700, lineHeight: 1.8 }}>«{s.say}»</p></section>
-      <section className="card"><div className="card-title">🚫 بلاش</div><ul className="ticks" style={{ marginTop: 8 }}>{s.avoid.map((x) => <li key={x}>{x}</li>)}</ul></section>
-      <section className="card"><div className="card-title">🌱 على المدى الطويل</div><ul className="ticks" style={{ marginTop: 8 }}>{s.longTerm.map((x) => <li key={x}>{x}</li>)}</ul></section>
+      <section className="card"><div className="card-title">ليه بيحصل في السن ده؟</div><p style={{ marginTop: 6, lineHeight: 1.9 }}>{s.why}</p></section>
+      <section className="card" style={{ borderColor: 'var(--primary)' }}><div className="card-title">دلوقتي حالًا</div><ol className="numbered" style={{ marginTop: 10 }}>{s.now.map((x) => <li key={x}>{x}</li>)}</ol></section>
+      <section className="card tint"><div className="card-title">قوليله</div><p style={{ marginTop: 6, fontSize: 18, fontWeight: 700, lineHeight: 1.8 }}>«{s.say}»</p></section>
+      <section className="card"><div className="card-title">بلاش</div><ul className="ticks" style={{ marginTop: 8 }}>{s.avoid.map((x) => <li key={x}>{x}</li>)}</ul></section>
+      <section className="card"><div className="card-title">على المدى الطويل</div><ul className="ticks" style={{ marginTop: 8 }}>{s.longTerm.map((x) => <li key={x}>{x}</li>)}</ul></section>
       {s.consult !== '—' && <div className="notice info">🩺 <span><b>إمتى نستشير مختص؟</b> {s.consult}</span></div>}
       {s.links && <div className="chips">{s.links.map((l) => <Link key={l.to + l.label} to={l.to} className="chip-btn">{l.label}</Link>)}</div>}
     </Screen>
