@@ -79,9 +79,9 @@ export function QuranIsland() {
 
           {plan && (
             <section>
-              <div className="section-head"><h3>النهارده</h3>{streak > 1 && <span className="tag ok">🔥 {streak.toLocaleString('ar-EG-u-nu-latn')} قعدات مع بعض</span>}</div>
+              <div className="section-head"><h3>النهارده</h3>{streak > 1 && <span className="tag ok">🔥 {streak.toLocaleString('ar-EG')} قعدات مع بعض</span>}</div>
               {todays.length ? <TaskGroups groups={todays} appts={[]} /> : <div className="card small muted">مفيش حفظ النهارده 🌿{upcoming ? ` — القعدة الجاية ${formatArabicDate(upcoming.date)}` : ''}</div>}
-              {missed > 0 && <div className="notice info" style={{ marginTop: 8 }}><CalendarClock size={16} /><span className="grow">فاتكم {missed.toLocaleString('ar-EG-u-nu-latn')} قعدة — عادي خالص.</span><button className="btn soft sm" onClick={reschedule}><RefreshCw size={14} /> كمّلي من النهارده</button></div>}
+              {missed > 0 && <div className="notice info" style={{ marginTop: 8 }}><CalendarClock size={16} /><span className="grow">فاتكم {missed.toLocaleString('ar-EG')} قعدة — عادي خالص.</span><button className="btn soft sm" onClick={reschedule}><RefreshCw size={14} /> كمّلي من النهارده</button></div>}
             </section>
           )}
 

@@ -17,7 +17,7 @@ export const GOVERNORATES = [...new Set(AREAS.map((a) => a.governorate))].sort((
 /** Starting prices (EGP) from the owner's Kidzapp sheet, only for places in both. `from: null` = no price listed. */
 export interface Price { from: number | null; was?: number; offer: boolean; url?: string }
 export const PRICES = (priceData as unknown as { prices: Record<string, Price> }).prices;
-const egp = (n: number) => `${n.toLocaleString('ar-EG-u-nu-latn')} ج.م`;
+const egp = (n: number) => `${n.toLocaleString('ar-EG')} ج.م`;
 /** Short label: «من 150 ج.م», or undefined when the sheet has no price. */
 export const priceLabel = (id: string) => { const p = PRICES[id]; return p?.from ? `من ${egp(p.from)}` : undefined; };
 export const priceWas = (id: string) => { const p = PRICES[id]; return p?.was ? egp(p.was) : undefined; };

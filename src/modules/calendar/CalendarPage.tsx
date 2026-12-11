@@ -6,7 +6,7 @@ import { addEvent, calendarEvents, GROUP_META } from '../../core/calendar/calend
 import { expandSchedules, schedules } from '../../core/calendar/schedules';
 import { buildIcs, downloadIcs } from '../../core/calendar/ics';
 import { useChildren } from '../../core/children/children';
-import { formatArabicDate, localDate } from '../../core/ids';
+import { formatArabicDate, localDate, arDigits } from '../../core/ids';
 import { useDay } from './useDay';
 import { TaskGroups } from './TaskGroups';
 
@@ -58,14 +58,14 @@ export function CalendarPage() {
       <section className="card">
         <div className="row" style={{ justifyContent: 'space-between', marginBottom: 8 }}>
           <button className="icon-btn sm" aria-label="الشهر اللي فات" onClick={() => shift(-1)}><ChevronRight size={18} /></button>
-          <b>{new Date(y, m - 1, 1).toLocaleDateString('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' })}</b>
+          <b>{new Date(y, m - 1, 1).toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' })}</b>
           <button className="icon-btn sm" aria-label="الشهر الجاي" onClick={() => shift(1)}><ChevronLeft size={18} /></button>
         </div>
         <div className="cal-grid">
           {HEAD.map((h) => <div key={h} className="cal-h">{h}</div>)}
           {cells.map((d, i) => d ? (
             <button key={d} className={`cal-d ${d === today ? 'today' : ''} ${d === sel ? 'sel' : ''}`} onClick={() => setSel(d)} aria-label={formatArabicDate(d)}>
-              <span>{Number(d.slice(8))}</span><i>{dots(d).map((c) => <b key={c} style={{ background: c }} />)}</i>
+              <span>{arDigits(Number(d.slice(8)))}</span><i>{dots(d).map((c) => <b key={c} style={{ background: c }} />)}</i>
             </button>
           ) : <span key={`e${i}`} />)}
         </div>

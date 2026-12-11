@@ -1,3 +1,4 @@
+import { arDigits } from '../../core/ids';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { GROUP_META, setStatus } from '../../core/calendar/calendar';
@@ -14,7 +15,7 @@ export function TaskGroups({ groups, appts, limit }: { groups: DayGroup[]; appts
     <div className="stack" style={{ gap: 10 }}>
       {appts.map((o) => (
         <div key={o.item.id + o.date} className="task-group" style={{ borderInlineStartColor: '#6f9fc4' }}>
-          <header style={{ borderInlineStartColor: '#6f9fc4' }}>{KIND_META[o.item.kind].icon} {o.item.title}<span className="grow" /><span className="small muted">{o.item.time} • {name(o.item.childId)}</span></header>
+          <header style={{ borderInlineStartColor: '#6f9fc4' }}>{KIND_META[o.item.kind].icon} {o.item.title}<span className="grow" /><span className="small muted">{arDigits(o.item.time)} • {name(o.item.childId)}</span></header>
           {o.item.location && <div className="task-row small muted">📍 {o.item.location}</div>}
         </div>
       ))}
@@ -24,7 +25,7 @@ export function TaskGroups({ groups, appts, limit }: { groups: DayGroup[]; appts
         const meta = GROUP_META[g.group];
         return (
           <div key={g.key} className="task-group">
-            <header style={{ borderInlineStartColor: meta.color }}>{g.title.startsWith(meta.icon) ? g.title : `${meta.icon} ${g.title}`}<span className="grow" />{items[0]?.time && <span className="small muted">{items[0].time}</span>}</header>
+            <header style={{ borderInlineStartColor: meta.color }}>{g.title.startsWith(meta.icon) ? g.title : `${meta.icon} ${g.title}`}<span className="grow" />{items[0]?.time && <span className="small muted">{arDigits(items[0].time)}</span>}</header>
             {items.map((e) => (
               <div key={e.id} className={`task-row ${e.status}`}>
                 <button className="ck" aria-label={e.status === 'done' ? 'إلغاء التعليم' : 'خلصت'} aria-pressed={e.status === 'done'} onClick={() => setStatus(e.id, e.status === 'done' ? 'planned' : 'done')}>{e.status === 'done' && <Check size={16} color="#fff" />}</button>

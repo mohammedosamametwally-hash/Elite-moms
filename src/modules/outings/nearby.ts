@@ -48,7 +48,7 @@ export function distanceTo(me: LatLng, p: Place, branches: Branch[]): number | u
   return d.length ? Math.min(...d) : undefined;
 }
 export const isMobile = (p: Place, branches: Branch[]) => (branches.length ? branches : [p]).every((l) => l.area.trim() === MOBILE_AREA);
-export const distanceText = (d: number | undefined, mobile = false) => (mobile ? (d !== undefined && d > 40 ? `بيجولك • ≈ ${Math.round(d).toLocaleString('ar-EG-u-nu-latn')} كم` : 'بيجولك البيت') : d === undefined ? '' : d < 3 ? 'قريب جدًا' : `≈ ${Math.round(d).toLocaleString('ar-EG-u-nu-latn')} كم`);
+export const distanceText = (d: number | undefined, mobile = false) => (mobile ? (d !== undefined && d > 40 ? `بيجولك • ≈ ${Math.round(d).toLocaleString('ar-EG')} كم` : 'بيجولك البيت') : d === undefined ? '' : d < 3 ? 'قريب جدًا' : `≈ ${Math.round(d).toLocaleString('ar-EG')} كم`);
 
 /** Where the mother is: GPS point or a chosen area, remembered on this device. */
 export interface MyPlace { kind: 'gps' | 'area'; label: string; at: LatLng }
