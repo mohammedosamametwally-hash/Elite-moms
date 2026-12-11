@@ -570,3 +570,6 @@ body { background: var(--cream); background-attachment: scroll; }
 .glass-dark .empty { color: rgba(255, 255, 255, .86); }
 .glass-dark .empty .tile-icon.lg { background: rgba(255, 255, 255, .18); color: #fff; }
 .glass-dark .cal-d.today span { color: #ffe0a6; }
+
+/* Calendar shortcut on the home header (the bottom bar now switches between the five sections). */
+.home-cal { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .86); color: var(--rose-ink, #9a5450); box-shadow: var(--glass-shadow); border: 1px solid rgba(255, 255, 255, .9); align-self: flex-start; }

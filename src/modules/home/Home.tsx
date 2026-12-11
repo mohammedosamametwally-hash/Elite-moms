@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, CalendarCheck, Camera, ChartColumn, ChevronLeft, Clapperboard, LifeBuoy, MapPin, MoonStar, Palette, Plus, Ruler, Star, TreePalm, Users, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarCheck, CalendarDays, Camera, ChartColumn, ChevronLeft, Clapperboard, LifeBuoy, MapPin, MoonStar, Palette, Plus, Ruler, Star, TreePalm, Users, type LucideIcon } from 'lucide-react';
 import { IMG } from '../../ui/assets';
 import { setActiveChild, useActiveChild, useChildren } from '../../core/children/children';
 import { useCollection } from '../../core/storage/useCollection';
@@ -48,6 +48,7 @@ export function Home() {
         <header className="home-head">
           <img src={IMG.mark} alt="Elite Moms" width={48} height={48} className="home-mark" />
           <div className="home-hello grow"><div className="date">{formatArabicDate(today)}</div><h1>أنا وطفلي</h1><p>وقت أقل… أثر أكبر</p></div>
+          <Link to="/calendar" className="home-cal" aria-label="التقويم"><CalendarDays size={21} strokeWidth={1.9} /></Link>
         </header>
 
         {!child ? (
